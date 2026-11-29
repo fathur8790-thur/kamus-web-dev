@@ -62,7 +62,7 @@
         items
           .map(
             ({ t, i }) =>
-              `<article class="card${known.has(t.t) ? ' known' : ''}" data-i="${i}" id="t-${i}"><h3>${hl(t.t, q)}</h3><button type="button" class="know" aria-pressed="${known.has(t.t)}" aria-label="Tandai ${esc(t.t)} sudah dipahami" title="Sudah paham">✓</button><p>${hl(t.d, q)}</p>${t.a ? `<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${t.p ? `<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''}${PG_MAP[t.t] ? `<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">▶ Coba di Playground</button>` : ''}</article>`
+              `<article class="card${known.has(t.t) ? ' known' : ''}" data-i="${i}" id="t-${i}"><h3>${hl(t.t, q)}</h3><button type="button" class="know" aria-pressed="${known.has(t.t)}" aria-label="Tandai ${esc(t.t)} sudah dipahami" title="Sudah paham">✓</button><p>${hl(t.d, q)}</p>${t.a ? `<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${t.p ? `<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''}${typeof EXAMPLES !== 'undefined' && EXAMPLES[t.t] ? `<details class="ex" data-ex="${i}"><summary>${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}</summary><div class="ex-body"></div></details>` : ''}${PG_MAP[t.t] ? `<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">▶ Coba di Playground</button>` : ''}</article>`
           )
           .join('') +
         `</div></section>`;
@@ -122,6 +122,66 @@
       go(e.target.dataset.go);
     }
   });
+  // contoh kode: isi dibuat saat <details> dibuka pertama kali (hemat DOM untuk ratusan kartu)
+  const BASE =
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<style>body{font:14px/1.5 system-ui,sans-serif;margin:12px;color:#222;background:#fff}code{background:#f1f5f9;padding:0 4px;border-radius:4px}</style>';
+  document.addEventListener(
+    'toggle',
+    e => {
+      const d = e.target;
+      if (!d.matches || !d.matches('details.ex') || !d.open) return;
+      const body = d.querySelector('.ex-body');
+      if (body.dataset.ready) return;
+      body.dataset.ready = '1';
+      const t = TERMS[d.dataset.ex];
+      const ex = EXAMPLES[t.t];
+      const pre = document.createElement('pre');
+      pre.className = 'ex-code';
+      pre.tabIndex = 0;
+      pre.setAttribute('aria-label', 'Kode contoh ' + t.t);
+      const code = document.createElement('code');
+      code.textContent = ex.code;
+      pre.appendChild(code);
+      const bar = document.createElement('div');
+      bar.className = 'ex-bar';
+      const lang = document.createElement('span');
+      lang.textContent = ex.lang;
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'ex-copy';
+      copy.textContent = 'Salin';
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(ex.code);
+          copy.textContent = 'Tersalin';
+        } catch {
+          copy.textContent = 'Gagal menyalin';
+        }
+        setTimeout(() => (copy.textContent = 'Salin'), 1500);
+      });
+      bar.append(lang, copy);
+      body.append(bar, pre);
+      if (ex.run) {
+        const fr = document.createElement('iframe');
+        fr.className = 'ex-demo';
+        fr.title = 'Demo: ' + t.t;
+        fr.setAttribute('sandbox', 'allow-scripts');
+        fr.loading = 'lazy';
+        fr.style.height = (ex.h || 150) + 'px';
+        fr.srcdoc = BASE + ex.code;
+        body.append(fr);
+      }
+      if (ex.note) {
+        const n = document.createElement('p');
+        n.className = 'ex-note';
+        n.textContent = ex.note;
+        body.append(n);
+      }
+    },
+    true
+  );
+
   // jump to term
   function go(name) {
     query = '';

@@ -15,5 +15,17 @@ const CATS = [
   { k: 'testing', n: 'Testing & QA', s: 'Memastikan fitur sesuai kebutuhan' },
   { k: 'architecture', n: 'Arsitektur aplikasi', s: 'Menyusun sistem agar terkelola' },
   { k: 'github', n: 'GitHub & alur kerja', s: 'Dari commit sampai rilis dengan rapi' },
+  { k: 'terminal', n: 'Terminal & DevTools', s: 'Perintah dan alat untuk mencari tahu sendiri' },
+  {
+    k: 'a11y',
+    n: 'Aksesibilitas & SEO',
+    s: 'Bisa dipakai semua orang dan ditemukan mesin pencari',
+  },
+  {
+    k: 'bahasa',
+    n: 'TypeScript & SQL dasar',
+    s: 'Dua bahasa yang sering muncul setelah JavaScript',
+  },
+  { k: 'banding', n: 'Perbandingan istilah', s: 'Dua hal yang sering tertukar' },
   { k: 'workflow', n: 'Workflow tim & dokumentasi', s: 'Dari kebutuhan sampai rilis' },
 ];
