@@ -82,5 +82,8 @@ CSS/JS, tambahkan juga ke daftar `PRECACHE` di `sw.js`.
 
 ## Deploy
 
+File `.nojekyll` wajib ada: tanpa itu GitHub Pages (Jekyll) mengabaikan berkas berawalan garis bawah
+seperti `js/data/terms/_init.js`, sehingga halaman tampil kosong.
+
 Unggah folder ini ke Netlify, Vercel, Cloudflare Pages, atau aktifkan GitHub Pages
 (Settings > Pages > Deploy from a branch > `main` / root).
