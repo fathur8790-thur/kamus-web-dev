@@ -73,8 +73,6 @@
 .pg-tree .tree-group {
   font-size: 0.68rem;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   padding: 0.65rem 0.5rem 0.25rem;
 }
 .pg-canvas {
@@ -134,9 +132,7 @@
   margin: 0;
 }
 .pg-label {
-  font: 700 0.66rem var(--mono);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font: 500 0.72rem var(--mono);
   color: var(--accent);
 }
 .pg-info-block {

@@ -109,7 +109,7 @@
   background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface));
 }
 .card h3 {
-  font: 700 1.02rem var(--mono);
+  font: 500 1rem var(--mono);
   color: var(--c);
   overflow-wrap: anywhere;
   padding-right: 2rem;
@@ -139,8 +139,6 @@
 .tip b {
   font-family: var(--mono);
   font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   display: block;
   margin-bottom: 0.15rem;
 }
