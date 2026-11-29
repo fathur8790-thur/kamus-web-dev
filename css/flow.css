@@ -1,0 +1,220 @@
+/* Alur GitHub (js/flow.js) */
+.flow {
+  margin-top: 1.4rem;
+}
+.fl-steps {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0.8rem;
+  padding: 0 0 0.3rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.fl-steps li {
+  flex: 1 0 auto;
+  scroll-snap-align: start;
+}
+.fl-steps button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    color 0.18s;
+}
+.fl-steps .n {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--surface2);
+  font: 500 0.75rem var(--mono);
+}
+.fl-steps button:hover {
+  border-color: var(--accent);
+}
+.fl-steps button.done .n {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.fl-steps button[aria-current='step'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.fl-steps button[aria-current='step'] .n {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.fl-stage {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 0.4rem;
+}
+.fl-stage {
+  overflow-x: auto;
+}
+.fl-svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+.fl-lane {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+.fl-lane-t {
+  fill: var(--muted);
+  font: 500 10px var(--mono);
+  letter-spacing: 0.04em;
+}
+.fl-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.fl-line.fl-feat,
+.fl-line.fl-merge {
+  stroke: var(--c-github);
+}
+.fl-dot {
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+.fl-dot.fl-main {
+  fill: var(--muted);
+}
+.fl-dot.fl-feat {
+  fill: var(--c-github);
+}
+.fl-dot.fl-merge {
+  fill: var(--accent);
+}
+.fl-lbl {
+  fill: var(--muted);
+  font: 500 11px var(--mono);
+}
+.fl-lbl-f {
+  fill: var(--c-github);
+}
+.fl-note {
+  fill: var(--ink);
+  font: 500 11px var(--mono);
+}
+.fl-arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.fl-arrowhead {
+  fill: var(--accent);
+}
+.fl-badge {
+  fill: var(--surface2);
+  stroke: var(--c-github);
+}
+.fl-badge.fl-ok {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+.fl-badge-t {
+  fill: var(--ink);
+  font: 500 11px var(--body);
+}
+.fl-svg [data-from] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fl-svg [data-from].on {
+  opacity: 1;
+}
+.fl-svg [data-from].on.dim {
+  opacity: 0.3;
+}
+.fl-detail {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.2rem;
+  margin-top: 0.9rem;
+}
+.fl-detail h3 {
+  margin: 0 0 0.35rem;
+  font: 500 1.2rem var(--display);
+}
+.fl-detail p {
+  margin: 0 0 0.5rem;
+}
+.fl-where {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.fl-cmd {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  font: 400 0.82rem/1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fl-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.fl-term {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  min-height: 24px;
+  font-size: 0.78rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.fl-term:hover {
+  border-color: var(--accent);
+}
+.fl-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.fl-ctrl button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+@media (max-width: 720px) {
+  .fl-detail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl-svg [data-from],
+  .fl-steps button {
+    transition: none;
+  }
+}
