@@ -48,6 +48,7 @@ js/
     components.js           penjelasan + contoh kode tiap komponen Playground
     catalog.js              produk toko demo
     quiz.js                 soal mode Practice
+  flow.js                   peta interaktif Alur kerja GitHub (css/flow.css)
   kamus.js                  logika halaman Kamus
   playground.js             logika Playground
   pwa.js                    registrasi service worker, tombol pasang

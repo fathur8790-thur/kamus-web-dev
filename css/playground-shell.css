@@ -238,6 +238,7 @@
 }
 body.playground-mode .wrap > .intro,
 body.playground-mode .wrap > .top,
+body.playground-mode .wrap > .flow,
 body.playground-mode .wrap > .section-tools,
 body.playground-mode .wrap > .progress-status,
 body.playground-mode .wrap > .filters,
