@@ -1,17 +1,18 @@
-/* Design tokens: warna, font, tema terang/gelap. Ubah warna di sini. */
+/* Design tokens: warna, font, tema terang/gelap. Ubah warna di sini.
+   Dunia: buku catatan dan kamus cetak. Kertas hangat, tinta, satu aksen hijau papan tulis. */
 :root {
-  --bg: #f3f5f8;
-  --surface: #fff;
-  --surface2: #eaeef4;
-  --ink: #0f1722;
-  --muted: #586577;
-  --line: #d6dde8;
-  --accent: #2447f0;
+  --bg: #f6f2ea;
+  --surface: #fffdf9;
+  --surface2: #efe9dd;
+  --ink: #1f1b16;
+  --muted: #5e554a;
+  --line: #ddd4c4;
+  --accent: #1f6f5c;
   --accent-ink: #fff;
-  --accent-soft: #e3e9ff;
+  --accent-soft: #dcefe8;
   --mark: #ffe36e;
   --ok: #0f7a4a;
-  --ok-soft: #d9f3e5;
+  --ok-soft: #dff1e6;
   --tip: #fff6d6;
   --tip-line: #ecd37a;
   --tip-ink: #5a4600;
@@ -29,29 +30,29 @@
   --c-testing: #0891b2;
   --c-architecture: #7c3aed;
   --c-workflow: #64748b;
-  --display: 'Space Grotesk', system-ui, sans-serif;
-  --body: 'Inter', system-ui, sans-serif;
+  --display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --body: 'Figtree', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0b1119;
-    --surface: #131c28;
-    --surface2: #1a2636;
-    --ink: #e8eef6;
-    --muted: #9aa9bc;
-    --line: #26354a;
-    --accent: #7b93ff;
-    --accent-ink: #0b1119;
-    --accent-soft: #1b2750;
-    --mark: #6b5a00;
-    --ok: #6ee0a6;
-    --ok-soft: #10382a;
-    --tip: #2a2410;
-    --tip-line: #5c4d16;
-    --tip-ink: #f1dc8b;
-    --c-dasar: #8da2ff;
+  --bg: #161513;
+  --surface: #1e1c19;
+  --surface2: #272420;
+  --ink: #efe9de;
+  --muted: #aaa398;
+  --line: #34312b;
+  --accent: #6fcdb0;
+  --accent-ink: #10201b;
+  --accent-soft: #1c3a32;
+  --mark: #6b5a00;
+  --ok: #6ee0a6;
+  --ok-soft: #1a3a2b;
+  --tip: #2a2410;
+  --tip-line: #5c4d16;
+  --tip-ink: #f1dc8b;
+  --c-dasar: #8da2ff;
     --c-layout: #fb923c;
     --c-css: #38c7e3;
     --c-uiux: #f472b6;
@@ -69,56 +70,34 @@
   }
 }
 :root[data-theme='dark'] {
-  --bg: #0b1119;
-  --surface: #131c28;
-  --surface2: #1a2636;
-  --ink: #e8eef6;
-  --muted: #9aa9bc;
-  --line: #26354a;
-  --accent: #7b93ff;
-  --accent-ink: #0b1119;
-  --accent-soft: #1b2750;
+  --bg: #161513;
+  --surface: #1e1c19;
+  --surface2: #272420;
+  --ink: #efe9de;
+  --muted: #aaa398;
+  --line: #34312b;
+  --accent: #6fcdb0;
+  --accent-ink: #10201b;
+  --accent-soft: #1c3a32;
   --mark: #6b5a00;
   --ok: #6ee0a6;
-  --ok-soft: #10382a;
+  --ok-soft: #1a3a2b;
   --tip: #2a2410;
   --tip-line: #5c4d16;
   --tip-ink: #f1dc8b;
   --c-dasar: #8da2ff;
-  --c-layout: #fb923c;
-  --c-css: #38c7e3;
-  --c-uiux: #f472b6;
-  --c-framework: #a3d65c;
-  --c-pwa: #b69bff;
-  --c-backend: #f0c04a;
-  --c-deploy: #4fd1c0;
-  --c-vibe: #fb7185;
-  --c-frontend: #93c5fd;
-  --c-security: #fca5a5;
-  --c-testing: #67e8f9;
-  --c-architecture: #c4b5fd;
-  --c-workflow: #cbd5e1;
+    --c-layout: #fb923c;
+    --c-css: #38c7e3;
+    --c-uiux: #f472b6;
+    --c-framework: #a3d65c;
+    --c-pwa: #b69bff;
+    --c-backend: #f0c04a;
+    --c-deploy: #4fd1c0;
+    --c-vibe: #fb7185;
+    --c-frontend: #93c5fd;
+    --c-security: #fca5a5;
+    --c-testing: #67e8f9;
+    --c-architecture: #c4b5fd;
+    --c-workflow: #cbd5e1;
   color-scheme: dark;
-}
-:root {
-  --bg: #f6f7fb;
-  --surface: #fff;
-  --surface2: #f0f2f7;
-  --line: #e2e6ee;
-  --ink: #182230;
-  --muted: #647184;
-  --accent: #3858d6;
-  --accent-soft: #edf0ff;
-  --ok-soft: #e8f6ee;
-}
-:root[data-theme='dark'] {
-  --bg: #0d1420;
-  --surface: #151f2d;
-  --surface2: #1d2939;
-  --line: #2a394d;
-  --ink: #edf2f8;
-  --muted: #a3b0c2;
-  --accent: #91a4ff;
-  --accent-soft: #202c50;
-  --ok-soft: #173729;
 }
