@@ -14,5 +14,6 @@ const CATS = [
   { k: 'security', n: 'Keamanan aplikasi', s: 'Melindungi data dan akses' },
   { k: 'testing', n: 'Testing & QA', s: 'Memastikan fitur sesuai kebutuhan' },
   { k: 'architecture', n: 'Arsitektur aplikasi', s: 'Menyusun sistem agar terkelola' },
+  { k: 'github', n: 'GitHub & alur kerja', s: 'Dari commit sampai rilis dengan rapi' },
   { k: 'workflow', n: 'Workflow tim & dokumentasi', s: 'Dari kebutuhan sampai rilis' },
 ];

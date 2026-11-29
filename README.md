@@ -1,6 +1,6 @@
 # Kamus Web Dev
 
-Kamus istilah web development (273 istilah, 14 kategori) dan **Website Playground** interaktif
+Kamus istilah web development (304 istilah, 15 kategori) dan **Website Playground** interaktif
 (toko demo dengan komponen yang bisa diklik, diperiksa, dan dilatih). Bisa dipasang sebagai PWA.
 
 Tanpa build tool: HTML, CSS, dan JavaScript biasa. Dependency npm hanya untuk pengembangan (server lokal dan Prettier).
