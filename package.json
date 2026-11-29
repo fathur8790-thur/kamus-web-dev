@@ -1,0 +1,19 @@
+{
+  "name": "kamus-web-dev",
+  "version": "7.0.0",
+  "private": true,
+  "description": "Kamus istilah web development dan Website Playground interaktif (PWA).",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "serve . --listen 3000",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.0",
+    "serve": "^14.2.0"
+  }
+}

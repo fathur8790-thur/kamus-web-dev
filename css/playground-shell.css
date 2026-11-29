@@ -1,0 +1,313 @@
+/* Playground: panel, component tree, inspector, code view, practice */
+.playground-intro {
+  padding: 1.8rem 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+}
+.playground-intro p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  max-width: 48rem;
+  font-size: 0.92rem;
+}
+.pg-modes,
+.pg-devices {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.pg-shell {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.78fr) minmax(0, 2.1fr) minmax(16rem, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+.pg-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  min-width: 0;
+}
+.pg-panel-head {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.pg-panel-head strong {
+  font: 600 0.9rem var(--display);
+}
+.pg-panel-body {
+  padding: 0.8rem;
+}
+.pg-tree {
+  display: grid;
+  gap: 0.25rem;
+}
+.pg-tree button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  border-radius: 7px;
+  padding: 0.48rem 0.55rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.pg-tree button:hover,
+.pg-tree button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.pg-tree .tree-child {
+  padding-left: 1.25rem;
+}
+.pg-tree .tree-group {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 0.5rem 0.25rem;
+}
+.pg-canvas {
+  background: var(--surface2);
+  padding: 0.75rem;
+  min-width: 0;
+}
+.pg-browser {
+  background: #fff;
+  border: 1px solid #dce2eb;
+  border-radius: 11px;
+  overflow: hidden;
+  color: #172033;
+  box-shadow: 0 8px 24px #14213b12;
+  transition: max-width 0.2s;
+  margin: auto;
+}
+.pg-browser.mobile {
+  max-width: 390px;
+}
+.pg-chrome {
+  height: 32px;
+  background: #f1f3f7;
+  border-bottom: 1px solid #e2e6ed;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+}
+.pg-chrome i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5ccd7;
+}
+.pg-chrome span {
+  font:
+    10px ui-monospace,
+    monospace;
+  color: #687386;
+  margin-left: 8px;
+}
+.pg-browser {
+  container-type: inline-size;
+}
+.pg-inspector {
+  display: grid;
+  gap: 0.7rem;
+}
+.pg-inspector h3 {
+  font-size: 1.05rem;
+}
+.pg-inspector p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+.pg-label {
+  font: 700 0.66rem var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pg-info-block {
+  border-top: 1px solid var(--line);
+  padding-top: 0.65rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.pg-info-block strong {
+  font-size: 0.78rem;
+}
+.pg-info-block ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+.pg-related {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.pg-related button {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  border-radius: 20px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.pg-code {
+  margin-top: 0.8rem;
+}
+.pg-code-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0.7rem;
+}
+.pg-code-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 0.6rem 0.55rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.pg-code-tabs button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.pg-code pre {
+  margin: 0;
+  padding: 0.9rem;
+  overflow: auto;
+  background: #101827;
+  color: #dbe7ff;
+  font:
+    11px/1.65 'JetBrains Mono',
+    monospace;
+  min-height: 120px;
+  max-height: 260px;
+  white-space: pre;
+}
+.pg-code-note {
+  padding: 0.55rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.pg-status {
+  font-size: 0.73rem;
+  color: var(--muted);
+  min-height: 1.1rem;
+}
+.pg-practice {
+  margin-top: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.pg-practice p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.pg-practice button {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.playground-mode .wrap > .intro,
+body.playground-mode .wrap > .top,
+body.playground-mode .wrap > .section-tools,
+body.playground-mode .wrap > .filters,
+body.playground-mode .wrap > #list,
+body.playground-mode .wrap > #empty,
+body.playground-mode .wrap > footer {
+  display: none !important;
+}
+.pg-link {
+  align-self: flex-start;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.pg-link:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.pg-related button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pg-related button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pg-demo {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  justify-self: start;
+}
+.pg-practice {
+  flex-wrap: wrap;
+}
+.pq {
+  min-width: 0;
+  flex: 1 1 18rem;
+}
+.pq-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.pq-feedback {
+  min-height: 1.2rem;
+}
+.pq-feedback.ok {
+  color: var(--ok) !important;
+  font-weight: 600;
+}
+.pq-feedback.bad {
+  color: #b4236b !important;
+}
+.pg-practice button[disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+#practice-next {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

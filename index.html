@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Kamus istilah web development dan Website Playground interaktif: HTML, CSS, JavaScript, React, backend, keamanan, testing, deployment, dan workflow tim."
+    />
+    <meta name="theme-color" content="#2447f0" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <title>Kamus Web Dev — Referensi dan Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/kamus.css" />
+    <link rel="stylesheet" href="css/playground-shell.css" />
+    <link rel="stylesheet" href="css/playground-store.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="bar">
+      <div class="wrap">
+        <div class="logo"><b>&lt;/&gt;</b> <span>Kamus Web Dev</span></div>
+        <nav class="page-nav" aria-label="Navigasi halaman">
+          <button type="button" class="page-tab" id="nav-dictionary" aria-pressed="true">
+            Kamus istilah
+          </button>
+          <button type="button" class="page-tab" id="nav-playground" aria-pressed="false">
+            Website Playground
+          </button>
+        </nav>
+
+        <label class="search"
+          ><svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="q"
+            type="search"
+            placeholder="Cari istilah: responsive, PWA, navbar, API…"
+            aria-label="Cari istilah"
+            autocomplete="off"
+        /></label>
+        <span class="net-pill" id="net-pill" hidden>Offline</span>
+        <button type="button" class="page-tab" id="install-btn" hidden>Pasang app</button>
+        <button class="icon-btn" id="theme" aria-label="Ganti tema" title="Ganti tema">◐</button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="intro">
+        <div>
+          <h1>Kamus Web Dev <span>v7</span></h1>
+          <p>
+            Referensi praktis dari fondasi web sampai workflow tim: definisi, analogi, dan tips
+            penerapan. Cari istilah, pilih kategori, lalu tandai materi yang sudah kamu kuasai.
+          </p>
+          <p style="margin-top: 0.9rem">
+            <button type="button" class="page-tab" data-open-playground>
+              Coba Website Playground →
+            </button>
+          </p>
+        </div>
+        <div class="score">
+          <small>Sudah dipahami</small>
+          <div>
+            <b id="kn">0</b> <small>/ <span id="tot">0</span> istilah</small>
+          </div>
+          <div class="meter"><i id="mt"></i></div>
+        </div>
+      </section>
+
+      <section class="top">
+        <div class="panel">
+          <h2>Peta anatomi halaman web</h2>
+          <p class="sub">Klik bagian mana pun untuk membuka istilahnya.</p>
+          <div class="browser">
+            <div class="chrome"><i></i><i></i><i></i><span>https://tokoku.id/produk</span></div>
+            <div class="mock">
+              <div class="z z-nav" role="button" tabindex="0" data-go="Navbar">
+                <em>Navbar</em
+                ><button
+                  type="button"
+                  class="mini"
+                  data-go="Hamburger menu"
+                  aria-label="Buka istilah Hamburger menu"
+                >
+                  ☰
+                </button>
+              </div>
+              <button type="button" class="z z-side" data-go="Sidebar"><em>Sidebar</em></button>
+              <div class="main">
+                <button type="button" class="z" data-go="Breadcrumb">
+                  <em>Breadcrumb</em> Beranda › Produk
+                </button>
+                <div class="z hero-z" role="button" tabindex="0" data-go="Hero section">
+                  <em>Hero section</em><button type="button" class="mini" data-go="CTA">CTA</button>
+                </div>
+                <div class="cards">
+                  <button type="button" class="z" data-go="Card"><em>Card</em></button
+                  ><button type="button" class="z" data-go="Badge"><em>Badge</em></button
+                  ><button type="button" class="z" data-go="Skeleton"><em>Skeleton</em></button>
+                </div>
+              </div>
+              <button type="button" class="z z-foot" data-go="Footer"><em>Footer</em></button>
+              <button type="button" class="z toast-z" data-go="Toast">
+                <em>Toast</em> Tersimpan
+              </button>
+            </div>
+          </div>
+          <p class="hint">
+            Lapisan di atas halaman seperti Modal, Drawer, Popover, dan Dropdown ada di kategori
+            “Komponen & layout”.
+          </p>
+        </div>
+        <div class="panel">
+          <h2>Urutan belajar yang disarankan</h2>
+          <p class="sub">Dari fondasi sampai tayang. Satu langkah dulu, jangan semuanya.</p>
+          <ol class="path">
+            <li>
+              <span class="n">1</span>
+              <div>
+                <b>HTML + CSS</b
+                ><span
+                  >Struktur dan tampilan. Pahami <a data-go="Box model">box model</a>,
+                  <a data-go="Flexbox">Flexbox</a>, dan
+                  <a data-go="Responsive web design">responsive</a>.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="n">2</span>
+              <div>
+                <b>JavaScript dasar</b
+                ><span
+                  ><a data-go="DOM">DOM</a>, event, <a data-go="Async / Await">async/await</a>,
+                  fetch ke <a data-go="API">API</a>, dan <a data-go="JSON">JSON</a>.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="n">3</span>
+              <div>
+                <b>Git dan terminal</b
+                ><span
+                  ><a data-go="Git">Git</a>, <a data-go="CLI">terminal</a>, dan
+                  <a data-go="DevTools">DevTools</a> untuk mencari penyebab error.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="n">4</span>
+              <div>
+                <b>Satu framework</b
+                ><span
+                  >Pilih satu, misalnya <a data-go="React">React</a> dengan
+                  <a data-go="Tailwind">Tailwind</a>. Pahami
+                  <a data-go="Component">component</a> dan <a data-go="State">state</a>.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="n">5</span>
+              <div>
+                <b>Backend ringan dan deploy</b
+                ><span
+                  ><a data-go="BaaS">Supabase/Firebase</a>, lalu
+                  <a data-go="Hosting">hosting</a> gratis. Pelajari <a data-go="PWA">PWA</a> untuk
+                  membuatnya terasa seperti aplikasi.</span
+                >
+              </div>
+            </li>
+            <li>
+              <span class="n">6</span>
+              <div>
+                <b>Bekerja dengan AI</b
+                ><span
+                  >Latih <a data-go="Prompt">prompt</a>,
+                  <a data-go="Project Rules">project rules</a>,
+                  <a data-go="Iterasi">iterasi kecil</a>, dan
+                  <a data-go="Code review">review</a> hasilnya.</span
+                >
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="playground" hidden>
+        <div class="playground-intro">
+          <div>
+            <div class="pg-label">Interactive learning lab</div>
+            <h1 style="font-size: clamp(1.7rem, 4vw, 2.45rem)">
+              Website <span style="color: var(--accent)">Playground</span>
+            </h1>
+            <p>
+              Jelajahi website e-commerce mini yang bisa digunakan: filter, sort dropdown, halaman
+              detail dengan routing, drawer mobile, keranjang, modal, dan toast. Pilih komponen di
+              website atau Component Tree untuk memahami fungsi, cara kerja, istilah terkait, dan
+              contoh kode pembentuknya.
+            </p>
+          </div>
+          <div class="pg-modes" aria-label="Mode pembelajaran">
+            <button class="page-tab" type="button" id="mode-explore" aria-pressed="true">
+              Explore
+            </button>
+            <button class="page-tab" type="button" id="mode-inspect" aria-pressed="false">
+              Inspect
+            </button>
+            <button class="page-tab" type="button" id="mode-practice" aria-pressed="false">
+              Practice
+            </button>
+          </div>
+        </div>
+
+        <div class="pg-shell">
+          <aside class="pg-panel pg-tree-panel">
+            <div class="pg-panel-head">
+              <strong>Component Tree</strong><span class="pg-label">Structure</span>
+            </div>
+            <div class="pg-panel-body pg-tree" id="pg-tree">
+              <div class="tree-group">Page structure</div>
+              <button type="button" data-component="navbar" aria-pressed="true">
+                ⌄ <b>Navbar</b>
+              </button>
+              <button type="button" class="tree-child" data-component="logo">↳ Logo</button>
+              <button type="button" class="tree-child" data-component="navigation">
+                ↳ Navigation links
+              </button>
+              <button type="button" class="tree-child" data-component="cart">↳ Cart button</button>
+              <button type="button" data-component="hero">⌄ <b>Hero section</b></button>
+              <button type="button" data-component="product-list">⌄ <b>Product section</b></button>
+              <button type="button" class="tree-child" data-component="category-filter">
+                ↳ Category filter
+              </button>
+              <button type="button" class="tree-child" data-component="dropdown">
+                ↳ Sort dropdown
+              </button>
+              <button type="button" class="tree-child" data-component="product-card">
+                ↳ Product card
+              </button>
+              <button type="button" data-component="product-detail">
+                ⌄ <b>Product detail page</b>
+              </button>
+              <button type="button" data-component="newsletter">⌄ <b>Newsletter form</b></button>
+              <button type="button" data-component="footer">⌄ <b>Footer</b></button>
+              <div class="tree-group">Overlay & interaction</div>
+              <button type="button" data-component="modal">◫ <b>Modal</b></button>
+              <button type="button" data-component="drawer">◧ <b>Drawer menu</b></button>
+              <button type="button" data-component="toast">◉ <b>Toast notification</b></button>
+            </div>
+          </aside>
+
+          <section class="pg-panel">
+            <div class="pg-panel-head">
+              <strong>Live website preview</strong>
+              <div class="pg-devices">
+                <button type="button" class="page-tab" id="device-desktop" aria-pressed="true">
+                  Desktop
+                </button>
+                <button type="button" class="page-tab" id="device-mobile" aria-pressed="false">
+                  Mobile
+                </button>
+              </div>
+            </div>
+            <div class="pg-canvas">
+              <div class="pg-browser" id="pg-browser">
+                <div class="pg-chrome">
+                  <i></i><i></i><i></i><span id="pg-url">https://nova-store.demo</span>
+                </div>
+                <div class="pg-screen" id="pg-screen">
+                  <div class="store" id="store">
+                    <header class="store-header" data-component="navbar">
+                      <div class="store-logo" data-component="logo">NOVA<span>.</span></div>
+                      <nav class="store-links" data-component="navigation">
+                        <button type="button" data-store-nav="Home">Home</button>
+                        <button type="button" data-store-nav="Products">Products</button>
+                        <button type="button" data-store-nav="About">About</button>
+                      </nav>
+                      <button
+                        type="button"
+                        class="store-cart"
+                        data-component="cart"
+                        id="store-cart"
+                      >
+                        Bag (<span id="cart-count">0</span>)
+                      </button>
+                      <button
+                        type="button"
+                        class="store-mobile-menu"
+                        id="store-menu"
+                        aria-label="Buka menu"
+                      >
+                        ☰
+                      </button>
+                    </header>
+                    <div id="store-home">
+                      <section class="store-hero" data-component="hero">
+                        <div>
+                          <div class="store-kicker">New season · 2026</div>
+                          <h2>Everyday essentials,<br />made better.</h2>
+                          <p>
+                            Thoughtful design for the things you use every day. Discover the NOVA
+                            collection.
+                          </p>
+                          <button type="button" class="store-primary" id="hero-cta">
+                            Explore collection →
+                          </button>
+                        </div>
+                        <div class="store-hero-art" aria-label="Ilustrasi produk">
+                          <div class="store-product-art"></div>
+                        </div>
+                      </section>
+                      <section class="store-section" data-component="product-list">
+                        <div class="store-section-head">
+                          <h3>Curated for you</h3>
+                          <button type="button" class="store-viewall" data-viewall>
+                            View all →
+                          </button>
+                        </div>
+                        <div class="store-categories" data-component="category-filter">
+                          <button type="button" class="active" data-filter="All">All</button
+                          ><button type="button" data-filter="Accessories">Accessories</button
+                          ><button type="button" data-filter="Tech">Tech</button>
+                          <div class="store-sort" data-component="dropdown">
+                            <button
+                              type="button"
+                              id="sort-btn"
+                              aria-haspopup="listbox"
+                              aria-expanded="false"
+                            >
+                              Sort: Featured ▾
+                            </button>
+                            <ul id="sort-menu" role="listbox" aria-label="Urutkan produk" hidden>
+                              <li>
+                                <button type="button" role="option" data-sort="featured">
+                                  Featured
+                                </button>
+                              </li>
+                              <li>
+                                <button type="button" role="option" data-sort="asc">
+                                  Price: low to high
+                                </button>
+                              </li>
+                              <li>
+                                <button type="button" role="option" data-sort="desc">
+                                  Price: high to low
+                                </button>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                        <div class="store-products">
+                          <article
+                            class="store-product"
+                            data-i="0"
+                            data-price="289000"
+                            data-product-category="Accessories"
+                            data-component="product-card"
+                          >
+                            <div class="store-product-artbox" data-open="Everyday Pack">
+                              <b>◈</b>
+                            </div>
+                            <strong
+                              ><button type="button" class="store-name" data-open="Everyday Pack">
+                                Everyday Pack
+                              </button></strong
+                            ><small>Rp 289.000</small
+                            ><button type="button" data-add="Everyday Pack">Add to bag</button>
+                          </article>
+                          <article
+                            class="store-product"
+                            data-i="1"
+                            data-price="459000"
+                            data-product-category="Tech"
+                            data-component="product-card"
+                          >
+                            <div class="store-product-artbox" data-open="Studio Headphone">
+                              <b>◉</b>
+                            </div>
+                            <strong
+                              ><button
+                                type="button"
+                                class="store-name"
+                                data-open="Studio Headphone"
+                              >
+                                Studio Headphone
+                              </button></strong
+                            ><small>Rp 459.000</small
+                            ><button type="button" data-add="Studio Headphone">Add to bag</button>
+                          </article>
+                          <article
+                            class="store-product"
+                            data-i="2"
+                            data-price="129000"
+                            data-product-category="Accessories"
+                            data-component="product-card"
+                          >
+                            <div class="store-product-artbox" data-open="Minimal Bottle">
+                              <b>◇</b>
+                            </div>
+                            <strong
+                              ><button type="button" class="store-name" data-open="Minimal Bottle">
+                                Minimal Bottle
+                              </button></strong
+                            ><small>Rp 129.000</small
+                            ><button type="button" data-add="Minimal Bottle">Add to bag</button>
+                          </article>
+                        </div>
+                      </section>
+                      <section class="store-news" data-component="newsletter">
+                        <div>
+                          <strong>Stay in the loop</strong>
+                          <p>Get updates about new collections.</p>
+                        </div>
+                        <form id="newsletter-form">
+                          <input
+                            type="email"
+                            required
+                            placeholder="Email address"
+                            aria-label="Email address"
+                          /><button type="submit">Subscribe</button>
+                        </form>
+                      </section>
+                    </div>
+                    <section
+                      class="store-detail"
+                      id="store-detail"
+                      data-component="product-detail"
+                      hidden
+                    ></section>
+                    <footer class="store-footer" data-component="footer">
+                      <span>© 2026 NOVA Store</span><span>Help · Privacy · Terms</span>
+                    </footer>
+                  </div>
+                  <div class="pg-layer" id="pg-layer"></div>
+                </div>
+              </div>
+              <div class="pg-status" id="pg-status" aria-live="polite">
+                Pilih komponen untuk mulai menjelajah.
+              </div>
+            </div>
+            <div class="pg-code" id="pg-code">
+              <div class="pg-panel-head">
+                <strong>Code view</strong><span class="pg-label">Example snippet</span>
+              </div>
+              <div class="pg-code-tabs">
+                <button type="button" data-code="html" aria-pressed="true">HTML</button>
+                <button type="button" data-code="css" aria-pressed="false">CSS</button>
+                <button type="button" data-code="js" aria-pressed="false">JavaScript</button>
+                <button type="button" data-code="react" aria-pressed="false">React</button>
+              </div>
+              <pre><code id="pg-code-content"></code></pre>
+              <div class="pg-code-note">
+                Contoh kode bersifat edukatif dan disederhanakan. Implementasi produksi dapat
+                memerlukan validasi, aksesibilitas, state management, dan penanganan error tambahan.
+              </div>
+            </div>
+          </section>
+
+          <aside class="pg-panel pg-inspector-panel">
+            <div class="pg-panel-head">
+              <strong>Component Inspector</strong><span class="pg-label">Details</span>
+            </div>
+            <div class="pg-panel-body pg-inspector" id="pg-inspector" aria-live="polite"></div>
+          </aside>
+        </div>
+
+        <div class="pg-practice" id="pg-practice" hidden>
+          <div class="pq">
+            <div class="pg-label" id="practice-step">Challenge 1 / 8</div>
+            <strong id="practice-title">Quick challenge</strong>
+            <p id="practice-question"></p>
+            <p id="practice-feedback" class="pq-feedback" role="status" aria-live="polite"></p>
+          </div>
+          <div class="pq-actions">
+            <button type="button" id="practice-hint">Petunjuk</button>
+            <button type="button" id="practice-check">Periksa jawaban</button>
+            <button type="button" id="practice-next" hidden>Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-tools">
+        <div>
+          <strong id="result-count">Semua istilah</strong
+          ><span class="key-hint">Tekan / untuk mencari</span>
+        </div>
+        <button type="button" class="reset-btn" id="reset-progress">Reset progres</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
+      <div id="list" aria-live="polite"></div>
+      <div class="empty" id="empty" hidden>
+        Tidak ada istilah yang cocok. Coba kata lain, misalnya “mobile” atau “login”.
+      </div>
+      <footer>
+        Istilah dan analogi disederhanakan untuk pemula, jadi detail teknisnya bisa lebih dalam.
+        Tanda “sudah paham” tersimpan di browser ini saja.
+      </footer>
+    </div>
+
+    <script src="js/data/categories.js"></script>
+    <script src="js/data/terms/_init.js"></script>
+    <script src="js/data/terms/dasar.js"></script>
+    <script src="js/data/terms/layout.js"></script>
+    <script src="js/data/terms/css.js"></script>
+    <script src="js/data/terms/uiux.js"></script>
+    <script src="js/data/terms/framework.js"></script>
+    <script src="js/data/terms/pwa.js"></script>
+    <script src="js/data/terms/backend.js"></script>
+    <script src="js/data/terms/deploy.js"></script>
+    <script src="js/data/terms/vibe.js"></script>
+    <script src="js/data/terms/frontend.js"></script>
+    <script src="js/data/terms/security.js"></script>
+    <script src="js/data/terms/testing.js"></script>
+    <script src="js/data/terms/architecture.js"></script>
+    <script src="js/data/terms/workflow.js"></script>
+    <script src="js/data/pg-map.js"></script>
+    <script src="js/kamus.js"></script>
+    <script src="js/data/components.js"></script>
+    <script src="js/data/catalog.js"></script>
+    <script src="js/data/quiz.js"></script>
+    <script src="js/playground.js"></script>
+    <script src="js/pwa.js"></script>
+  </body>
+</html>
