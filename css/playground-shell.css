@@ -112,7 +112,7 @@
   font:
     10px ui-monospace,
     monospace;
-  color: #687386;
+  color: #5d6a80;
   margin-left: 8px;
 }
 .pg-browser {
@@ -239,6 +239,7 @@
 body.playground-mode .wrap > .intro,
 body.playground-mode .wrap > .top,
 body.playground-mode .wrap > .section-tools,
+body.playground-mode .wrap > .progress-status,
 body.playground-mode .wrap > .filters,
 body.playground-mode .wrap > #list,
 body.playground-mode .wrap > #empty,
