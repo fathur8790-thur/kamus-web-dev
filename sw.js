@@ -1,12 +1,13 @@
 // Service worker Kamus Web Dev: app shell tersedia offline.
 // Ubah VERSION setiap kali file di PRECACHE berubah agar cache lama diganti.
-const VERSION = 'kamus-web-v7-2';
+const VERSION = 'kamus-web-v7-3';
 const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
   './css/tokens.css',
   './css/base.css',
   './css/layout.css',

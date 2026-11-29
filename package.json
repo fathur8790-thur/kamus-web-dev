@@ -10,7 +10,8 @@
   "scripts": {
     "start": "serve . --listen 3000",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
     "prettier": "^3.3.0",
