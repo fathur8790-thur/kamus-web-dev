@@ -1,0 +1,302 @@
+/* Halaman Kamus: filter kategori, kartu istilah, footer */
+/* filters */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.chip .d {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c, var(--muted));
+}
+.chip small {
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+.sw {
+  margin-left: auto;
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.sw input {
+  accent-color: var(--accent);
+  width: 1rem;
+  height: 1rem;
+}
+/* terms */
+.cat {
+  margin-top: 2.2rem;
+  scroll-margin-top: 6rem;
+}
+.cat-h {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--c);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+.cat-h h2 {
+  font-size: 1.4rem;
+}
+.cat-h span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.cat-h small {
+  margin-left: auto;
+  color: var(--muted);
+  font: 500 0.78rem var(--mono);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.9rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  position: relative;
+}
+.card.flash {
+  animation: fl 1.6s ease;
+}
+@keyframes fl {
+  0%,
+  60% {
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.card.known {
+  background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface));
+}
+.card h3 {
+  font: 700 1.02rem var(--mono);
+  color: var(--c);
+  overflow-wrap: anywhere;
+  padding-right: 2rem;
+}
+.card p {
+  margin: 0;
+  font-size: 0.93rem;
+}
+.ana {
+  color: var(--muted);
+  font-size: 0.88rem !important;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--line);
+}
+.ana b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.tip {
+  background: var(--tip);
+  border: 1px solid var(--tip-line);
+  color: var(--tip-ink);
+  border-radius: 9px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.84rem !important;
+}
+.tip b {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.know {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  font-size: 0.85rem;
+}
+.know:hover {
+  border-color: var(--ok);
+}
+.card.known .know {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--surface);
+}
+mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem 1rem;
+}
+footer {
+  margin-top: 3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.filters {
+  gap: 0.4rem;
+  margin: 0.65rem 0 1.1rem;
+}
+.chip {
+  padding: 0.34rem 0.72rem;
+  font-size: 0.8rem;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.chip[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.sw {
+  font-size: 0.8rem;
+}
+.section-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.section-tools strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.key-hint {
+  margin-left: 0.65rem;
+}
+.reset-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.reset-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.cat {
+  margin-top: 1.65rem;
+  scroll-margin-top: 5.5rem;
+}
+.cat-h {
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+  padding: 0 0 0.55rem 0.7rem;
+  margin-bottom: 0.8rem;
+}
+.cat-h h2 {
+  font-size: 1.16rem;
+}
+.cat-h span {
+  font-size: 0.8rem;
+}
+.cat-h small {
+  font-size: 0.72rem;
+}
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 0.7rem;
+}
+.card {
+  border-radius: 11px;
+  padding: 0.9rem 0.95rem;
+  gap: 0.48rem;
+  box-shadow: 0 3px 12px #1b2b4807;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--c) 42%, var(--line));
+  box-shadow: 0 8px 20px #1b2b4810;
+}
+.card h3 {
+  font-size: 0.91rem;
+}
+.card p {
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+.ana {
+  font-size: 0.82rem !important;
+}
+.tip {
+  font-size: 0.8rem !important;
+  padding: 0.45rem 0.58rem;
+}
+.know {
+  top: 0.62rem;
+  right: 0.62rem;
+  width: 1.65rem;
+  height: 1.65rem;
+}
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+footer {
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
