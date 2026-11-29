@@ -30,6 +30,10 @@
   --c-testing: #0891b2;
   --c-architecture: #7c3aed;
   --c-github: #4338ca;
+  --c-terminal: #15803d;
+  --c-a11y: #0369a1;
+  --c-bahasa: #7e22ce;
+  --c-banding: #a16207;
   --c-workflow: #64748b;
   --display: 'Newsreader', Georgia, 'Times New Roman', serif;
   --body: 'Figtree', system-ui, sans-serif;
@@ -67,6 +71,10 @@
     --c-testing: #67e8f9;
     --c-architecture: #c4b5fd;
     --c-github: #a5b4fc;
+    --c-terminal: #86efac;
+    --c-a11y: #7dd3fc;
+    --c-bahasa: #d8b4fe;
+    --c-banding: #fde047;
     --c-workflow: #cbd5e1;
     color-scheme: dark;
   }
@@ -101,6 +109,10 @@
   --c-testing: #67e8f9;
   --c-architecture: #c4b5fd;
   --c-github: #a5b4fc;
+  --c-terminal: #86efac;
+  --c-a11y: #7dd3fc;
+  --c-bahasa: #d8b4fe;
+  --c-banding: #fde047;
   --c-workflow: #cbd5e1;
   color-scheme: dark;
 }

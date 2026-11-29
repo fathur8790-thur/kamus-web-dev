@@ -72,6 +72,38 @@ for (const f of ['sw.js', ...walk('js'), ...(existsSync('scripts') ? walk('scrip
   }
 }
 
+// 5b. Data kamus: nama istilah unik, kategori punya warna, kunci contoh kode cocok dengan istilah
+{
+  const vm = await import('node:vm');
+  const ctx = vm.createContext({});
+  const load = f => vm.runInContext(read(f), ctx, { filename: f });
+  load('js/data/categories.js');
+  load('js/data/terms/_init.js');
+  for (const f of walk('js/data/terms')
+    .filter(f => !f.endsWith('_init.js'))
+    .sort())
+    load(f);
+  load('js/data/examples.js');
+  const { CATS, TERMS, EXAMPLES } = vm.runInContext('({ CATS, TERMS, EXAMPLES })', ctx);
+  const seen = new Set();
+  const tokens = read('css/tokens.css');
+  for (const t of TERMS) {
+    if (seen.has(t.t)) errors.push(`Istilah ganda: ${t.t}`);
+    seen.add(t.t);
+    if (!CATS.some(c => c.k === t.c))
+      errors.push(`Istilah "${t.t}" memakai kategori tak dikenal: ${t.c}`);
+  }
+  for (const c of CATS) {
+    if (!tokens.includes(`--c-${c.k}:`)) errors.push(`css/tokens.css belum punya --c-${c.k}`);
+    if (!TERMS.some(t => t.c === c.k)) warnings.push(`Kategori tanpa istilah: ${c.k}`);
+  }
+  for (const k of Object.keys(EXAMPLES)) {
+    if (!seen.has(k)) errors.push(`examples.js: tidak ada istilah bernama "${k}"`);
+    else if (!EXAMPLES[k].code || !EXAMPLES[k].lang)
+      errors.push(`examples.js: "${k}" tanpa code/lang`);
+  }
+}
+
 // 6. Peringatan: aset berubah tetapi VERSION di sw.js tidak dinaikkan
 try {
   const changed = execFileSync('git', ['diff', '--name-only', 'HEAD~1', 'HEAD'], {
