@@ -71,6 +71,13 @@
   }
   .section-tools {
     align-items: flex-start;
+    flex-direction: column;
+  }
+  .progress-tools {
+    justify-content: flex-start;
+  }
+  .progress-status {
+    text-align: left;
   }
   .key-hint {
     display: block;

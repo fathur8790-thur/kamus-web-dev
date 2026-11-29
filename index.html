@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="css/responsive.css" />
   </head>
   <body>
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
     <div class="bar">
       <div class="wrap">
         <div class="logo"><b>&lt;/&gt;</b> <span>Kamus Web Dev</span></div>
@@ -65,7 +66,7 @@
       </div>
     </div>
 
-    <div class="wrap">
+    <main class="wrap" id="konten" tabindex="-1">
       <section class="intro">
         <div>
           <h1>Kamus Web Dev <span>v7</span></h1>
@@ -504,8 +505,14 @@
           <strong id="result-count">Semua istilah</strong
           ><span class="key-hint">Tekan / untuk mencari</span>
         </div>
-        <button type="button" class="reset-btn" id="reset-progress">Reset progres</button>
+        <div class="progress-tools">
+          <button type="button" class="reset-btn" id="export-progress">Ekspor progres</button>
+          <button type="button" class="reset-btn" id="import-progress">Impor progres</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
+          <button type="button" class="reset-btn" id="reset-progress">Reset progres</button>
+        </div>
       </div>
+      <p class="progress-status" id="progress-status" role="status"></p>
       <div class="filters" id="filters" role="group" aria-label="Filter kategori"></div>
       <div id="list" aria-live="polite"></div>
       <div class="empty" id="empty" hidden>
@@ -515,7 +522,7 @@
         Istilah dan analogi disederhanakan untuk pemula, jadi detail teknisnya bisa lebih dalam.
         Tanda “sudah paham” tersimpan di browser ini saja.
       </footer>
-    </div>
+    </main>
 
     <script src="js/data/categories.js"></script>
     <script src="js/data/terms/_init.js"></script>

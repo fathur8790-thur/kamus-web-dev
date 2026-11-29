@@ -176,12 +176,66 @@
   });
   chips();
   render();
+  // ekspor / impor progres (JSON), tanpa server
+  const status = $('#progress-status');
+  const say = msg => {
+    status.textContent = msg;
+  };
+  const maxScore = () =>
+    typeof PRACTICE_QUESTIONS !== 'undefined' ? PRACTICE_QUESTIONS.length : 0;
+  $('#export-progress').addEventListener('click', () => {
+    const best = parseInt(ls.g('kamus:pgbest') || '0', 10) || 0;
+    const payload = {
+      app: 'kamus-web-dev',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      known: [...known],
+      pgbest: best,
+    };
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    );
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kamus-web-dev-progres.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say(`Progres diekspor: ${known.size} istilah dipahami.`);
+  });
+  $('#import-progress').addEventListener('click', () => $('#import-file').click());
+  $('#import-file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error('Berkas terlalu besar.');
+      const d = JSON.parse(await file.text());
+      if (!d || d.app !== 'kamus-web-dev' || d.version !== 1 || !Array.isArray(d.known))
+        throw new Error('Bukan berkas progres Kamus Web Dev.');
+      const valid = new Set(TERMS.map(t => t.t));
+      const incoming = d.known.filter(x => typeof x === 'string' && valid.has(x));
+      const best = Math.min(Math.max(parseInt(d.pgbest, 10) || 0, 0), maxScore());
+      const added = incoming.filter(x => !known.has(x)).length;
+      if (!confirm(`Gabungkan ${incoming.length} istilah dari berkas ini (${added} baru)?`)) return;
+      incoming.forEach(x => known.add(x));
+      ls.s('kamus:known', JSON.stringify([...known]));
+      const cur = parseInt(ls.g('kamus:pgbest') || '0', 10) || 0;
+      if (best > cur) ls.s('kamus:pgbest', String(best));
+      render();
+      say(`Progres digabungkan: ${added} istilah baru, total ${known.size}.`);
+    } catch (err) {
+      say(`Impor gagal. ${err.message || 'Berkasnya tidak bisa dibaca.'}`);
+    }
+  });
   $('#reset-progress').addEventListener('click', () => {
     if (!known.size) return;
     if (confirm('Hapus semua tanda istilah yang sudah dipahami?')) {
       known.clear();
       ls.s('kamus:known', '[]');
       render();
+      say('Progres direset.');
     }
   });
 })();

@@ -36,6 +36,7 @@
 }
 .store-links button,
 .store-cart {
+  min-height: 24px;
   border: 0;
   background: transparent;
   color: #445064;
@@ -197,7 +198,7 @@
 }
 .store-product small {
   display: block;
-  color: #748096;
+  color: #5d6a80;
   font-size: 9px;
   margin: 3px 0 6px;
 }
@@ -226,7 +227,7 @@
 .store-news p {
   margin: 2px 0 0;
   font-size: 9px;
-  color: #788397;
+  color: #5d6a80;
 }
 .store-news form {
   display: flex;
@@ -298,6 +299,7 @@
   padding: 8px 12px;
 }
 .store-viewall {
+  min-height: 24px;
   border: 0;
   background: none;
   font-size: 10px;
@@ -601,6 +603,7 @@
   align-items: center;
 }
 .sd-crumb button {
+  min-height: 24px;
   border: 0;
   background: none;
   color: #4467e8;
