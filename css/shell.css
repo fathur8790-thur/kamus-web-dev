@@ -285,3 +285,51 @@ body::before {
     transition: none;
   }
 }
+
+/* menu aplikasi (pasang, perbarui, muat ulang) */
+.app-menu {
+  position: relative;
+}
+.app-menu-panel {
+  position: absolute;
+  inset-block-start: calc(100% + 0.4rem);
+  inset-inline-end: 0;
+  z-index: 40;
+  min-width: 13.5rem;
+  padding: 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.app-menu-panel[hidden] {
+  display: none;
+}
+.app-menu-panel button {
+  display: block;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: start;
+  cursor: pointer;
+}
+.app-menu-panel button:hover,
+.app-menu-panel button:focus-visible {
+  background: var(--surface2);
+}
+.app-menu-panel button[hidden] {
+  display: none;
+}
+.app-menu-note {
+  margin: 0.25rem 0 0;
+  padding: 0.4rem 0.7rem 0.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+}

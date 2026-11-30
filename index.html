@@ -68,7 +68,7 @@
                 autocomplete="off"
             /></label>
             <span class="net-pill" id="net-pill" hidden>Offline</span>
-            <button type="button" class="page-tab" id="install-btn" hidden>Pasang app</button>
+
             <button class="icon-btn" id="theme" aria-label="Ganti tema" title="Ganti tema">
               <svg
                 width="16"
@@ -85,6 +85,37 @@
                 <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
               </svg>
             </button>
+            <div class="app-menu">
+              <button
+                type="button"
+                class="icon-btn"
+                id="app-menu-btn"
+                aria-label="Menu aplikasi"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="app-menu-panel"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="5" r="1.8" />
+                  <circle cx="12" cy="12" r="1.8" />
+                  <circle cx="12" cy="19" r="1.8" />
+                </svg>
+              </button>
+              <div class="app-menu-panel" id="app-menu-panel" hidden>
+                <button type="button" id="install-btn" hidden>Pasang app</button>
+                <button type="button" id="update-btn">Periksa pembaruan</button>
+                <button type="button" id="reload-btn">Muat ulang</button>
+                <p class="app-menu-note" id="app-menu-note" role="status" aria-live="polite">
+                  Versi: memeriksa…
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
