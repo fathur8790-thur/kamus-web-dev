@@ -104,13 +104,34 @@
       $('#mt').style.width = (known.size / TERMS.length) * 100 + '%';
     }
   });
+  // Hasil pencarian ada di bawah panel jalur belajar dan alur GitHub: bawa layar ke sana
+  const toResults = force => {
+    const anchor = document.querySelector('.section-tools');
+    const bar = document.querySelector('.bar');
+    if (!anchor) return;
+    const barH = bar ? bar.getBoundingClientRect().height : 0;
+    const top = anchor.getBoundingClientRect().top;
+    // saat mengetik, geser hanya jika hasilnya belum terlihat dengan nyaman
+    if (!force && top > barH && top < window.innerHeight * 0.45) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: top + window.scrollY - barH - 8, behavior: reduce ? 'auto' : 'smooth' });
+  };
   let tm;
   $('#q').addEventListener('input', e => {
     clearTimeout(tm);
     tm = setTimeout(() => {
       query = e.target.value;
       render();
+      if (query.trim()) toResults(false);
     }, 120);
+  });
+  $('#q').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    clearTimeout(tm);
+    query = e.target.value;
+    render();
+    toResults(true);
   });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
