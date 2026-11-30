@@ -1,6 +1,6 @@
 # Kamus Web Dev
 
-Kamus istilah web development (362 istilah, 19 kategori, 64 contoh kode) dan **Website Playground** interaktif
+Kamus istilah web development (362 istilah, 19 kategori, 64 contoh kode, jalur belajar 3 tingkat, kuis per kategori, peta hubungan) dan **Website Playground** interaktif
 (toko demo dengan komponen yang bisa diklik, diperiksa, dan dilatih). Bisa dipasang sebagai PWA.
 
 Tanpa build tool: HTML, CSS, dan JavaScript biasa. Dependency npm hanya untuk pengembangan (server lokal dan Prettier).
@@ -72,6 +72,10 @@ js/
 dengan nama istilah: `{ lang, code, run?, h?, note? }`. `run: true` menjalankan kode sebagai
 halaman HTML di iframe terisolasi. Di dalam kode, tulis `\\n` (bukan `\n`) dan hindari backtick.
 `npm run check` memeriksa nama istilah, kategori, dan warna.
+
+**Jalur belajar**: edit `js/data/levels.js` (tingkat, langkah, daftar istilah). **Kuis** dibuat
+otomatis dari definisi tiap istilah, tanpa soal tertulis. **Peta hubungan** dihitung otomatis oleh
+`js/relasi.js` dari istilah yang saling menyebut; untuk istilah perbandingan, atur manual di `EXTRA`.
 
 **Menambah kategori**: tambah baris di `js/data/categories.js`, buat `js/data/terms/<k>.js`,
 tambah token warna `--c-<k>` (terang dan gelap) di `css/tokens.css`, lalu daftarkan

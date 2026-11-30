@@ -84,7 +84,11 @@ for (const f of ['sw.js', ...walk('js'), ...(existsSync('scripts') ? walk('scrip
     .sort())
     load(f);
   load('js/data/examples.js');
-  const { CATS, TERMS, EXAMPLES } = vm.runInContext('({ CATS, TERMS, EXAMPLES })', ctx);
+  load('js/data/levels.js');
+  const { CATS, TERMS, EXAMPLES, LEVELS } = vm.runInContext(
+    '({ CATS, TERMS, EXAMPLES, LEVELS })',
+    ctx
+  );
   const seen = new Set();
   const tokens = read('css/tokens.css');
   for (const t of TERMS) {
@@ -97,6 +101,10 @@ for (const f of ['sw.js', ...walk('js'), ...(existsSync('scripts') ? walk('scrip
     if (!tokens.includes(`--c-${c.k}:`)) errors.push(`css/tokens.css belum punya --c-${c.k}`);
     if (!TERMS.some(t => t.c === c.k)) warnings.push(`Kategori tanpa istilah: ${c.k}`);
   }
+  for (const l of LEVELS)
+    for (const st of l.steps)
+      for (const n of st.terms)
+        if (!seen.has(n)) errors.push(`levels.js: tidak ada istilah bernama "${n}" (${l.k})`);
   for (const k of Object.keys(EXAMPLES)) {
     if (!seen.has(k)) errors.push(`examples.js: tidak ada istilah bernama "${k}"`);
     else if (!EXAMPLES[k].code || !EXAMPLES[k].lang)
