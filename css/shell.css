@@ -276,6 +276,9 @@ body::before {
     order: 5;
     flex: 1 1 100%;
   }
+  .app-main .bar #theme {
+    margin-inline-start: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .app,
@@ -296,6 +299,7 @@ body::before {
   inset-inline-end: 0;
   z-index: 40;
   min-width: 13.5rem;
+  max-width: calc(100vw - 2rem);
   padding: 0.35rem;
   background: var(--surface);
   border: 1px solid var(--line);
