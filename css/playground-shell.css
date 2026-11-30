@@ -236,18 +236,6 @@
   cursor: pointer;
   white-space: nowrap;
 }
-body.playground-mode .wrap > .intro,
-body.playground-mode .wrap > .top,
-body.playground-mode .wrap > .flow,
-body.playground-mode .wrap > .jalur,
-body.playground-mode .wrap > .section-tools,
-body.playground-mode .wrap > .progress-status,
-body.playground-mode .wrap > .filters,
-body.playground-mode .wrap > #list,
-body.playground-mode .wrap > #empty,
-body.playground-mode .wrap > footer {
-  display: none !important;
-}
 .pg-link {
   align-self: flex-start;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));

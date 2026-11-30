@@ -36,6 +36,7 @@ css/
   tokens.css                warna, font, tema terang/gelap  <- ubah warna di sini
   base.css                  reset dan elemen dasar
   layout.css                top bar, intro, peta anatomi, urutan belajar
+  shell.css                 layout sidebar (ciut jadi ikon, laci di HP), dimuat terakhir
   kamus.css                 filter, kartu istilah
   playground-shell.css      tree, inspector, code view, practice
   playground-store.css      toko demo + modal/drawer/toast di dalam preview
@@ -50,10 +51,14 @@ js/
     catalog.js              produk toko demo
     quiz.js                 soal mode Practice
   flow.js                   peta interaktif Alur kerja GitHub (css/flow.css)
+  nav.js                    sidebar + router hash (#/beranda, #/kamus/<kategori>, #/playground, dst.)
   kamus.js                  logika halaman Kamus
   playground.js             logika Playground
   pwa.js                    registrasi service worker, tombol pasang
 ```
+
+Navigasi: tiap menu sidebar adalah satu `.view` di `index.html` (atribut `data-view`). Pengelompokan
+kategori di sidebar diatur oleh `GROUPS` di `js/nav.js`.
 
 ## Tugas umum
 

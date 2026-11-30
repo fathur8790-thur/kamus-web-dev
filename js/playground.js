@@ -22,10 +22,8 @@
       } catch (e) {}
     },
   };
-  const navDict = $('#nav-dictionary'),
-    navPlay = $('#nav-playground'),
-    pg = $('#playground');
-  if (!navDict || !navPlay || !pg) return;
+  const pg = $('#playground');
+  if (!pg || typeof KamusNav === 'undefined') return;
   const smooth = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 
   const data = COMPONENTS;
@@ -51,32 +49,22 @@
     'newsletter',
   ];
 
-  // ---------- page switching + hash route
+  // ---------- pindah halaman (router ada di js/nav.js)
   function setPage(play, o = {}) {
     closeAll();
-    document.body.classList.toggle('playground-mode', play);
-    pg.hidden = !play;
-    navDict.setAttribute('aria-pressed', String(!play));
-    navPlay.setAttribute('aria-pressed', String(play));
-    try {
-      history.replaceState(null, '', play ? '#playground' : '#kamus');
-    } catch (e) {}
-    if (!o.keepScroll) window.scrollTo({ top: 0, behavior: smooth });
+    KamusNav.show(play ? 'playground' : 'kamus', 'all', {
+      keepScroll: !!o.keepScroll,
+      keepQuery: true,
+      noFocus: true,
+    });
   }
-  navDict.addEventListener('click', () => setPage(false));
-  navPlay.addEventListener('click', () => setPage(true));
   document.addEventListener('click', e => {
     if (e.target.closest('[data-open-playground]')) setPage(true);
   });
-  $('#q').addEventListener('input', () => {
-    if (!pg.hidden) setPage(false, { keepScroll: true });
+  document.addEventListener('view-change', e => {
+    document.body.classList.toggle('playground-mode', e.detail.view === 'playground');
+    if (e.detail.view !== 'playground') closeAll();
   });
-  function route() {
-    const h = location.hash;
-    if (h === '#playground' && pg.hidden) setPage(true, { keepScroll: true });
-    else if (h === '#kamus' && !pg.hidden) setPage(false, { keepScroll: true });
-  }
-  addEventListener('hashchange', route);
 
   // ---------- Kamus integration
   const ALIAS = {
@@ -708,5 +696,4 @@
   // ---------- init
   applySort('featured');
   setMode('explore');
-  route();
 })();
