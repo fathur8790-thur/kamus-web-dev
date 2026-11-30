@@ -1,6 +1,6 @@
 // Service worker Kamus Web Dev: app shell tersedia offline.
 // Ubah VERSION setiap kali file di PRECACHE berubah agar cache lama diganti.
-const VERSION = 'kamus-web-v8-5';
+const VERSION = 'kamus-web-v8-6';
 const PRECACHE = [
   './',
   './index.html',
@@ -13,11 +13,13 @@ const PRECACHE = [
   './css/layout.css',
   './css/kamus.css',
   './css/flow.css',
+  './css/belajar.css',
   './css/playground-shell.css',
   './css/playground-store.css',
   './css/responsive.css',
   './js/data/categories.js',
   './js/data/examples.js',
+  './js/data/levels.js',
   './js/data/terms/_init.js',
   './js/data/terms/dasar.js',
   './js/data/terms/layout.js',
@@ -40,6 +42,9 @@ const PRECACHE = [
   './js/data/terms/workflow.js',
   './js/data/pg-map.js',
   './js/flow.js',
+  './js/relasi.js',
+  './js/jalur.js',
+  './js/kuis.js',
   './js/kamus.js',
   './js/data/components.js',
   './js/data/catalog.js',

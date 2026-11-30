@@ -58,11 +58,11 @@
       shown += items.length;
       const kc = items.filter(({ t }) => known.has(t.t)).length;
       html +=
-        `<section class="cat" id="cat-${c.k}" style="--c:var(--c-${c.k})"><div class="cat-h"><h2>${c.n}</h2><span>${c.s}</span><small>${kc}/${items.length}</small></div><div class="grid">` +
+        `<section class="cat" id="cat-${c.k}" style="--c:var(--c-${c.k})"><div class="cat-h"><h2>${c.n}</h2><span>${c.s}</span><small>${kc}/${items.length}</small><button type="button" class="cat-quiz" data-quiz="${c.k}" aria-label="Kuis kategori ${c.n}">Kuis</button></div><div class="grid">` +
         items
           .map(
             ({ t, i }) =>
-              `<article class="card${known.has(t.t) ? ' known' : ''}" data-i="${i}" id="t-${i}"><h3>${hl(t.t, q)}</h3><button type="button" class="know" aria-pressed="${known.has(t.t)}" aria-label="Tandai ${esc(t.t)} sudah dipahami" title="Sudah paham">✓</button><p>${hl(t.d, q)}</p>${t.a ? `<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${t.p ? `<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''}${typeof EXAMPLES !== 'undefined' && EXAMPLES[t.t] ? `<details class="ex" data-ex="${i}"><summary>${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}</summary><div class="ex-body"></div></details>` : ''}${PG_MAP[t.t] ? `<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">▶ Coba di Playground</button>` : ''}</article>`
+              `<article class="card${known.has(t.t) ? ' known' : ''}" data-i="${i}" id="t-${i}"><h3>${hl(t.t, q)}</h3><button type="button" class="know" aria-pressed="${known.has(t.t)}" aria-label="Tandai ${esc(t.t)} sudah dipahami" title="Sudah paham">✓</button><p>${hl(t.d, q)}</p>${t.a ? `<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${t.p ? `<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''}${typeof EXAMPLES !== 'undefined' && EXAMPLES[t.t] ? `<details class="ex" data-ex="${i}"><summary>${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}</summary><div class="ex-body"></div></details>` : ''}${typeof KamusRel !== 'undefined' && KamusRel.of(i).length >= 2 ? `<details class="ex rel" data-rel="${i}"><summary>Peta hubungan (${KamusRel.of(i).length})</summary><div class="ex-body"></div></details>` : ''}${PG_MAP[t.t] ? `<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">▶ Coba di Playground</button>` : ''}</article>`
           )
           .join('') +
         `</div></section>`;
@@ -94,6 +94,7 @@
     const t = TERMS[b.closest('.card').dataset.i].t;
     known.has(t) ? known.delete(t) : known.add(t);
     ls.s('kamus:known', JSON.stringify([...known]));
+    document.dispatchEvent(new Event('kamus-progress'));
     if (onlyNew) render();
     else {
       const card = b.closest('.card');
@@ -130,7 +131,7 @@
     'toggle',
     e => {
       const d = e.target;
-      if (!d.matches || !d.matches('details.ex') || !d.open) return;
+      if (!d.matches || !d.matches('details.ex:not(.rel)') || !d.open) return;
       const body = d.querySelector('.ex-body');
       if (body.dataset.ready) return;
       body.dataset.ready = '1';
@@ -281,6 +282,7 @@
       if (!confirm(`Gabungkan ${incoming.length} istilah dari berkas ini (${added} baru)?`)) return;
       incoming.forEach(x => known.add(x));
       ls.s('kamus:known', JSON.stringify([...known]));
+      document.dispatchEvent(new Event('kamus-progress'));
       const cur = parseInt(ls.g('kamus:pgbest') || '0', 10) || 0;
       if (best > cur) ls.s('kamus:pgbest', String(best));
       render();
@@ -294,6 +296,7 @@
     if (confirm('Hapus semua tanda istilah yang sudah dipahami?')) {
       known.clear();
       ls.s('kamus:known', '[]');
+      document.dispatchEvent(new Event('kamus-progress'));
       render();
       say('Progres direset.');
     }
