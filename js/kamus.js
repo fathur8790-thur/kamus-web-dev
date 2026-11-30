@@ -29,12 +29,8 @@
   // filters
   const fEl = $('#filters');
   function chips() {
-    const mk = (k, n, count) =>
-      `<button type="button" class="chip" data-k="${k}" aria-pressed="${cat === k}" ${k !== 'all' ? `style="--c:var(--c-${k})"` : ''}>${k !== 'all' ? '<span class="d"></span>' : ''}${n} <small>${count}</small></button>`;
-    fEl.innerHTML =
-      mk('all', 'Semua', TERMS.length) +
-      CATS.map(c => mk(c.k, c.n, TERMS.filter(t => t.c === c.k).length)).join('') +
-      `<label class="sw"><input type="checkbox" id="only" ${onlyNew ? 'checked' : ''}> Sembunyikan yang sudah paham</label>`;
+    // kategori dipilih lewat sidebar; di sini hanya filter tambahan
+    fEl.innerHTML = `<label class="sw"><input type="checkbox" id="only" ${onlyNew ? 'checked' : ''}> Sembunyikan yang sudah paham</label>`;
   }
   function hl(text, q) {
     const e = esc(text);
@@ -74,14 +70,6 @@
     $('#tot').textContent = TERMS.length;
     $('#mt').style.width = (known.size / TERMS.length) * 100 + '%';
   }
-  fEl.addEventListener('click', e => {
-    const b = e.target.closest('.chip');
-    if (b) {
-      cat = b.dataset.k;
-      chips();
-      render();
-    }
-  });
   fEl.addEventListener('change', e => {
     if (e.target.id === 'only') {
       onlyNew = e.target.checked;
@@ -104,34 +92,23 @@
       $('#mt').style.width = (known.size / TERMS.length) * 100 + '%';
     }
   });
-  // Hasil pencarian ada di bawah panel jalur belajar dan alur GitHub: bawa layar ke sana
-  const toResults = force => {
-    const anchor = document.querySelector('.section-tools');
-    const bar = document.querySelector('.bar');
-    if (!anchor) return;
-    const barH = bar ? bar.getBoundingClientRect().height : 0;
-    const top = anchor.getBoundingClientRect().top;
-    // saat mengetik, geser hanya jika hasilnya belum terlihat dengan nyaman
-    if (!force && top > barH && top < window.innerHeight * 0.45) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: top + window.scrollY - barH - 8, behavior: reduce ? 'auto' : 'smooth' });
-  };
+  // pencarian: hasil tampil di halaman Kamus (semua kategori); nav.js yang berpindah halaman
   let tm;
-  $('#q').addEventListener('input', e => {
+  const search = () => {
+    query = $('#q').value;
+    document.dispatchEvent(new CustomEvent('kamus-query', { detail: query }));
+    render();
+  };
+  $('#q').addEventListener('input', () => {
     clearTimeout(tm);
-    tm = setTimeout(() => {
-      query = e.target.value;
-      render();
-      if (query.trim()) toResults(false);
-    }, 120);
+    tm = setTimeout(search, 120);
   });
   $('#q').addEventListener('keydown', e => {
     if (e.key !== 'Enter') return;
     e.preventDefault();
     clearTimeout(tm);
-    query = e.target.value;
-    render();
-    toResults(true);
+    search();
+    window.scrollTo({ top: 0, behavior: 'auto' });
   });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
@@ -208,17 +185,20 @@
   function go(name) {
     query = '';
     $('#q').value = '';
-    cat = 'all';
     onlyNew = false;
-    chips();
-    render();
+    KamusNav.forget();
     const n = norm(name);
     const wb = new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
     let i = TERMS.findIndex(t => norm(t.t) === n);
     if (i < 0) i = TERMS.findIndex(t => wb.test(norm(t.t)));
     if (i < 0) i = TERMS.findIndex(t => norm(t.t).startsWith(n));
     if (i < 0) i = TERMS.findIndex(t => norm(t.t).includes(n));
-    const el = i >= 0 && $('#t-' + i);
+    if (i < 0) return;
+    cat = TERMS[i].c;
+    chips();
+    KamusNav.show('kamus', cat, { keepQuery: true, keepScroll: true });
+    render();
+    const el = $('#t-' + i);
     if (!el) return;
     el.scrollIntoView({ block: 'center' });
     el.classList.remove('flash');
@@ -242,6 +222,24 @@
     if (b) document.dispatchEvent(new CustomEvent('pg-open', { detail: b.dataset.pg }));
   });
   window.KamusGo = go;
+  window.KamusApp = {
+    setCat(k, keep) {
+      cat = k || 'all';
+      if (!keep) {
+        query = '';
+        $('#q').value = '';
+      }
+      chips();
+      render();
+    },
+    clearQuery() {
+      if (query || $('#q').value) {
+        query = '';
+        $('#q').value = '';
+        render();
+      }
+    },
+  };
   // theme
   const root = document.documentElement,
     tb = $('#theme');
@@ -256,6 +254,7 @@
     root.dataset.theme = dark ? 'light' : 'dark';
     ls.s('kamus:theme', root.dataset.theme);
   });
+  cat = KamusNav.cat() || 'all';
   chips();
   render();
   // ekspor / impor progres (JSON), tanpa server
