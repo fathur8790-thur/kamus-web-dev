@@ -2,6 +2,7 @@
    Dunia: buku catatan dan kamus cetak. Kertas hangat, tinta, satu aksen hijau papan tulis. */
 :root {
   --bg: #f6f2ea;
+  --grain: 0.09;
   --surface: #fffdf9;
   --surface2: #efe9dd;
   --ink: #1f1b16;
@@ -43,6 +44,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --bg: #161513;
+    --grain: 0.12;
     --surface: #1e1c19;
     --surface2: #272420;
     --ink: #efe9de;
@@ -81,6 +83,7 @@
 }
 :root[data-theme='dark'] {
   --bg: #161513;
+  --grain: 0.12;
   --surface: #1e1c19;
   --surface2: #272420;
   --ink: #efe9de;
