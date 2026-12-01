@@ -1,6 +1,6 @@
 // PWA: registrasi service worker, tombol pasang, indikator offline.
 (function () {
-  var btn = document.getElementById('install-btn'),
+  let btn = document.getElementById('install-btn'),
     pill = document.getElementById('net-pill'),
     deferred = null;
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
@@ -24,7 +24,7 @@
   });
 
   // menu aplikasi: pasang, periksa pembaruan, muat ulang
-  var mBtn = document.getElementById('app-menu-btn'),
+  let mBtn = document.getElementById('app-menu-btn'),
     panel = document.getElementById('app-menu-panel'),
     note = document.getElementById('app-menu-note'),
     upd = document.getElementById('update-btn'),
@@ -40,7 +40,7 @@
     caches
       .keys()
       .then(function (k) {
-        var v = k.filter(function (n) {
+        let v = k.filter(function (n) {
           return n.indexOf('kamus-web-') === 0;
         })[0];
         note.textContent =
@@ -51,12 +51,12 @@
       });
   }
   mBtn.addEventListener('click', function () {
-    var open = panel.hidden;
+    let open = panel.hidden;
     panel.hidden = !open;
     mBtn.setAttribute('aria-expanded', String(open));
     if (open) {
       version();
-      var first = panel.querySelector('button:not([hidden])');
+      let first = panel.querySelector('button:not([hidden])');
       if (first) first.focus();
     }
   });
@@ -84,7 +84,7 @@
         location.reload();
         return;
       }
-      var changed = false;
+      let changed = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         changed = true;
         note.textContent = 'Versi baru terpasang, memuat ulang…';
