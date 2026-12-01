@@ -16,8 +16,6 @@
       } catch (e) {}
     },
   };
-  const esc = s =>
-    s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let known = new Set();
   try {
     known = new Set(JSON.parse(ls.g('kamus:known') || '[]'));
@@ -30,18 +28,22 @@
   const fEl = $('#filters');
   function chips() {
     // kategori dipilih lewat sidebar; di sini hanya filter tambahan
-    fEl.innerHTML = `<label class="sw"><input type="checkbox" id="only" ${onlyNew ? 'checked' : ''}> Sembunyikan yang sudah paham</label>`;
+    fEl.innerHTML = html`<label class="sw"
+      ><input type="checkbox" id="only" ${onlyNew ? 'checked' : ''} /> Sembunyikan yang sudah
+      paham</label
+    >`;
   }
+  // Sorot kata yang dicari. Memecah teks asli lalu meng-escape tiap bagian,
+  // supaya pencarian seperti "amp" tidak merusak entitas HTML.
   function hl(text, q) {
-    const e = esc(text);
-    if (!q) return e;
-    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
-    return e.replace(re, '<mark>$1</mark>');
+    if (!q) return text;
+    const parts = text.split(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'i'));
+    return parts.map((p, k) => (k % 2 ? html`<mark>${p}</mark>` : p));
   }
   function render() {
     const q = norm(query.trim());
-    let shown = 0,
-      html = '';
+    let shown = 0;
+    const sections = [];
     CATS.forEach(c => {
       if (cat !== 'all' && cat !== c.k) return;
       const items = TERMS.map((t, i) => ({ t, i })).filter(
@@ -53,17 +55,72 @@
       if (!items.length) return;
       shown += items.length;
       const kc = items.filter(({ t }) => known.has(t.t)).length;
-      html +=
-        `<section class="cat" id="cat-${c.k}" style="--c:var(--c-${c.k})"><div class="cat-h"><h2>${c.n}</h2><span>${c.s}</span><small>${kc}/${items.length}</small><button type="button" class="cat-quiz" data-quiz="${c.k}" aria-label="Kuis kategori ${c.n}">Kuis</button></div><div class="grid">` +
-        items
-          .map(
-            ({ t, i }) =>
-              `<article class="card${known.has(t.t) ? ' known' : ''}" data-i="${i}" id="t-${i}"><h3>${hl(t.t, q)}</h3><button type="button" class="know" aria-pressed="${known.has(t.t)}" aria-label="Tandai ${esc(t.t)} sudah dipahami" title="Sudah paham">✓</button><p>${hl(t.d, q)}</p>${t.a ? `<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${t.p ? `<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''}${typeof EXAMPLES !== 'undefined' && EXAMPLES[t.t] ? `<details class="ex" data-ex="${i}"><summary>${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}</summary><div class="ex-body"></div></details>` : ''}${typeof KamusRel !== 'undefined' && KamusRel.of(i).length >= 2 ? `<details class="ex rel" data-rel="${i}"><summary>Peta hubungan (${KamusRel.of(i).length})</summary><div class="ex-body"></div></details>` : ''}${PG_MAP[t.t] ? `<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">▶ Coba di Playground</button>` : ''}</article>`
-          )
-          .join('') +
-        `</div></section>`;
+      const relCount = i => (typeof KamusRel !== 'undefined' ? KamusRel.of(i).length : 0);
+      sections.push(
+        html`<section class="cat" id="cat-${c.k}" style="--c:var(--c-${c.k})">
+          <div class="cat-h">
+            <h2>${c.n}</h2>
+            <span>${c.s}</span><small>${kc}/${items.length}</small
+            ><button
+              type="button"
+              class="cat-quiz"
+              data-quiz="${c.k}"
+              aria-label="Kuis kategori ${c.n}"
+            >
+              Kuis
+            </button>
+          </div>
+          <div class="grid">
+            ${items.map(
+              ({ t, i }) =>
+                html`<article
+                  class="card${known.has(t.t) ? ' known' : ''}"
+                  data-i="${i}"
+                  id="t-${i}"
+                >
+                  <h3>${hl(t.t, q)}</h3>
+                  <button
+                    type="button"
+                    class="know"
+                    aria-pressed="${known.has(t.t)}"
+                    aria-label="Tandai ${t.t} sudah dipahami"
+                    title="Sudah paham"
+                  >
+                    ✓
+                  </button>
+                  <p>${hl(t.d, q)}</p>
+                  ${t.a ? html`<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${
+                    t.p ? html`<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''
+                  }${
+                    typeof EXAMPLES !== 'undefined' && EXAMPLES[t.t]
+                      ? html`<details class="ex" data-ex="${i}">
+                        <summary>
+                          ${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}
+                        </summary>
+                        <div class="ex-body"></div>
+                      </details>`
+                      : ''
+                  }${
+                    relCount(i) >= 2
+                      ? html`<details class="ex rel" data-rel="${i}">
+                        <summary>Peta hubungan (${relCount(i)})</summary>
+                        <div class="ex-body"></div>
+                      </details>`
+                      : ''
+                  }${
+                    PG_MAP[t.t]
+                      ? html`<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">
+                        ▶ Coba di Playground
+                      </button>`
+                      : ''
+                  }
+                </article>`
+            )}
+          </div>
+        </section>`
+      );
     });
-    $('#list').innerHTML = html;
+    $('#list').innerHTML = html`${sections}`;
     $('#empty').hidden = shown > 0;
     $('#result-count').textContent = `${shown} istilah ditampilkan`;
     $('#kn').textContent = known.size;

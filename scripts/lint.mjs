@@ -39,6 +39,19 @@ for (const f of files.filter(f => /\.(m?js)$/.test(f) && !f.startsWith('js/data/
     });
 }
 
+// --- JS: innerHTML dengan template mentah yang berisi ${...} harus memakai html`` (escape otomatis) ---
+for (const f of files.filter(
+  f => f.startsWith('js/') && f.endsWith('.js') && !f.startsWith('js/data/')
+)) {
+  const src = readFileSync(f, 'utf8');
+  for (const m of src.matchAll(/innerHTML\s*=\s*`[^`]*\$\{/g)) {
+    const line = src.slice(0, m.index).split('\n').length;
+    problems.push(
+      `${f}:${line}: innerHTML dengan template mentah berisi \${...}; pakai html\`\` dari js/util.js`
+    );
+  }
+}
+
 // --- CSS: selektor yang sama ditulis dua kali di tingkat atas satu berkas ---
 for (const f of files.filter(f => f.endsWith('.css'))) {
   const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

@@ -60,66 +60,115 @@
   const X = { c1: 110, c2: 210, f1: 320, f2: 420, m: 560 };
   const Y = { lm: 70, lf: 130, rm: 220, rf: 280 };
   const dot = (cls, x, y, from, to) =>
-    `<circle class="fl-dot ${cls}" cx="${x}" cy="${y}" r="9" data-from="${from}"${to ? ` data-to="${to}"` : ''}/>`;
+    html`<circle
+      class="fl-dot ${cls}"
+      cx="${x}"
+      cy="${y}"
+      r="9"
+      data-from="${from}"
+      ${to ? raw(` data-to="${to}"`) : ''}
+    />`;
   const fork = (y, from, extra = '') =>
-    `<path class="fl-line fl-feat ${extra}" d="M${X.c2} ${y === Y.lf ? Y.lm : Y.rm} C ${X.c2 + 50} ${y === Y.lf ? Y.lm : Y.rm} ${X.c2 + 60} ${y} ${X.f1} ${y} L ${X.f2} ${y}" data-from="${from}" data-dim="7"/>`;
+    html`<path
+      class="fl-line fl-feat ${extra}"
+      d="M${X.c2} ${y === Y.lf ? Y.lm : Y.rm} C ${X.c2 + 50} ${y === Y.lf ? Y.lm : Y.rm} ${
+        X.c2 + 60
+      } ${y} ${X.f1} ${y} L ${X.f2} ${y}"
+      data-from="${from}"
+      data-dim="7"
+    />`;
 
-  const svg = `
-<svg viewBox="0 0 700 320" class="fl-svg" aria-hidden="true" focusable="false">
-  <defs>
-    <marker id="fl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" class="fl-arrowhead"/>
-    </marker>
-  </defs>
-  <rect class="fl-lane" x="8" y="14" width="684" height="150" rx="12"/>
-  <rect class="fl-lane" x="8" y="176" width="684" height="134" rx="12"/>
-  <text class="fl-lane-t" x="676" y="34" text-anchor="end">KOMPUTERMU</text>
-  <text class="fl-lane-t" x="676" y="300" text-anchor="end">GITHUB</text>
+  const svg = html` <svg viewBox="0 0 700 320" class="fl-svg" aria-hidden="true" focusable="false">
+    <defs>
+      <marker
+        id="fl-arrow"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L10 5 L0 10 z" class="fl-arrowhead" />
+      </marker>
+    </defs>
+    <rect class="fl-lane" x="8" y="14" width="684" height="150" rx="12" />
+    <rect class="fl-lane" x="8" y="176" width="684" height="134" rx="12" />
+    <text class="fl-lane-t" x="676" y="34" text-anchor="end">KOMPUTERMU</text>
+    <text class="fl-lane-t" x="676" y="300" text-anchor="end">GITHUB</text>
 
-  <path class="fl-line" d="M40 ${Y.lm} H660"/>
-  <path class="fl-line" d="M40 ${Y.rm} H660"/>
-  <text class="fl-lbl" x="44" y="${Y.lm - 14}">main</text>
-  <text class="fl-lbl" x="44" y="${Y.rm - 14}">main</text>
-  ${dot('fl-main', X.c1, Y.lm, 1)}${dot('fl-main', X.c2, Y.lm, 1)}
-  ${dot('fl-main', X.c1, Y.rm, 1)}${dot('fl-main', X.c2, Y.rm, 1)}
+    <path class="fl-line" d="M40 ${Y.lm} H660" />
+    <path class="fl-line" d="M40 ${Y.rm} H660" />
+    <text class="fl-lbl" x="44" y="${Y.lm - 14}">main</text>
+    <text class="fl-lbl" x="44" y="${Y.rm - 14}">main</text>
+    ${dot('fl-main', X.c1, Y.lm, 1)}${dot('fl-main', X.c2, Y.lm, 1)}
+    ${dot('fl-main', X.c1, Y.rm, 1)}${dot('fl-main', X.c2, Y.rm, 1)} ${fork(Y.lf, 2)}
+    <g data-from="2" data-dim="7">
+      <text class="fl-lbl fl-lbl-f" x="${X.f1 - 30}" y="${Y.lf + 30}">fitur/navbar</text>
+    </g>
+    ${dot('fl-feat', X.f1, Y.lf, 3)}${dot('fl-feat', X.f2, Y.lf, 3)} ${fork(Y.rf, 4)}
+    <g data-from="4" data-dim="7">
+      <text class="fl-lbl fl-lbl-f" x="${X.f1 - 30}" y="${Y.rf + 30}">fitur/navbar</text>
+    </g>
+    ${dot('fl-feat', X.f1, Y.rf, 4)}${dot('fl-feat', X.f2, Y.rf, 4)}
 
-  ${fork(Y.lf, 2)}
-  <g data-from="2" data-dim="7">
-    <text class="fl-lbl fl-lbl-f" x="${X.f1 - 30}" y="${Y.lf + 30}">fitur/navbar</text>
-  </g>
-  ${dot('fl-feat', X.f1, Y.lf, 3)}${dot('fl-feat', X.f2, Y.lf, 3)}
+    <path
+      class="fl-arrow"
+      d="M${X.f2} ${Y.lf + 12} V${Y.rf - 14}"
+      data-from="4"
+      data-to="4"
+      marker-end="url(#fl-arrow)"
+    />
+    <text class="fl-note" x="${X.f2 + 12}" y="${(Y.lf + Y.rf) / 2 + 4}" data-from="4" data-to="4">
+      git push
+    </text>
 
-  ${fork(Y.rf, 4)}
-  <g data-from="4" data-dim="7">
-    <text class="fl-lbl fl-lbl-f" x="${X.f1 - 30}" y="${Y.rf + 30}">fitur/navbar</text>
-  </g>
-  ${dot('fl-feat', X.f1, Y.rf, 4)}${dot('fl-feat', X.f2, Y.rf, 4)}
+    <g data-from="5" data-to="5">
+      <rect class="fl-badge" x="${X.f2 + 28}" y="${Y.rf - 14}" width="170" height="28" rx="14" />
+      <text class="fl-badge-t" x="${X.f2 + 113}" y="${Y.rf + 5}" text-anchor="middle">
+        PR #1 · check ✔
+      </text>
+    </g>
 
-  <path class="fl-arrow" d="M${X.f2} ${Y.lf + 12} V${Y.rf - 14}" data-from="4" data-to="4" marker-end="url(#fl-arrow)"/>
-  <text class="fl-note" x="${X.f2 + 12}" y="${(Y.lf + Y.rf) / 2 + 4}" data-from="4" data-to="4">git push</text>
+    <path
+      class="fl-line fl-merge"
+      d="M${X.f2} ${Y.rf} C ${X.f2 + 70} ${Y.rf} ${X.m - 70} ${Y.rm} ${X.m} ${Y.rm}"
+      data-from="6"
+    />
+    ${dot('fl-merge', X.m, Y.rm, 6)}
+    <text class="fl-note" x="${X.m}" y="${Y.rm + 30}" text-anchor="middle" data-from="6">
+      merge
+    </text>
 
-  <g data-from="5" data-to="5">
-    <rect class="fl-badge" x="${X.f2 + 28}" y="${Y.rf - 14}" width="170" height="28" rx="14"/>
-    <text class="fl-badge-t" x="${X.f2 + 113}" y="${Y.rf + 5}" text-anchor="middle">PR #1 · check ✔</text>
-  </g>
+    <g data-from="7">
+      <rect
+        class="fl-badge fl-ok"
+        x="${X.m + 22}"
+        y="${Y.rm - 38}"
+        width="104"
+        height="26"
+        rx="13"
+      />
+      <text class="fl-badge-t" x="${X.m + 74}" y="${Y.rm - 20}" text-anchor="middle">
+        Pages tayang ✔
+      </text>
+    </g>
+    <path
+      class="fl-arrow"
+      d="M${X.m} ${Y.rm - 16} V${Y.lm + 16}"
+      data-from="7"
+      marker-end="url(#fl-arrow)"
+    />
+    <text class="fl-note" x="${X.m + 12}" y="${(Y.lm + Y.rm) / 2 - 2}" data-from="7">git pull</text>
+    ${dot('fl-merge', X.m, Y.lm, 7)}
+  </svg>`;
 
-  <path class="fl-line fl-merge" d="M${X.f2} ${Y.rf} C ${X.f2 + 70} ${Y.rf} ${X.m - 70} ${Y.rm} ${X.m} ${Y.rm}" data-from="6"/>
-  ${dot('fl-merge', X.m, Y.rm, 6)}
-  <text class="fl-note" x="${X.m}" y="${Y.rm + 30}" text-anchor="middle" data-from="6">merge</text>
-
-  <g data-from="7">
-    <rect class="fl-badge fl-ok" x="${X.m + 22}" y="${Y.rm - 38}" width="104" height="26" rx="13"/>
-    <text class="fl-badge-t" x="${X.m + 74}" y="${Y.rm - 20}" text-anchor="middle">Pages tayang ✔</text>
-  </g>
-  <path class="fl-arrow" d="M${X.m} ${Y.rm - 16} V${Y.lm + 16}" data-from="7" marker-end="url(#fl-arrow)"/>
-  <text class="fl-note" x="${X.m + 12}" y="${(Y.lm + Y.rm) / 2 - 2}" data-from="7">git pull</text>
-  ${dot('fl-merge', X.m, Y.lm, 7)}
-</svg>`;
-
-  root.innerHTML = `
-    <p class="sec-label" aria-hidden="true"><b>02</b> Belajar</p>
+  root.innerHTML = html` <p class="sec-label" aria-hidden="true"><b>02</b> Belajar</p>
     <h1>Alur kerja GitHub</h1>
-    <p class="sub">Ikuti perjalanan satu perubahan, dari ide sampai tayang. Klik langkahnya atau pakai tombol panah.</p>
+    <p class="sub">
+      Ikuti perjalanan satu perubahan, dari ide sampai tayang. Klik langkahnya atau pakai tombol
+      panah.
+    </p>
     <ol class="fl-steps" id="fl-steps"></ol>
     <div class="fl-stage" tabindex="0" role="region" aria-label="Diagram alur GitHub">${svg}</div>
     <div class="fl-detail" aria-live="polite">
@@ -136,18 +185,23 @@
     <div class="fl-ctrl">
       <button type="button" class="reset-btn" id="fl-prev">← Sebelumnya</button>
       <button type="button" class="reset-btn" id="fl-next">Berikutnya →</button>
-      <button type="button" class="reset-btn" id="fl-play" aria-pressed="false">Putar otomatis</button>
+      <button type="button" class="reset-btn" id="fl-play" aria-pressed="false">
+        Putar otomatis
+      </button>
     </div>`;
 
   const stepsEl = root.querySelector('#fl-steps');
-  stepsEl.innerHTML = STEPS.map(
+  stepsEl.innerHTML = html`${STEPS.map(
     (s, i) =>
-      `<li><button type="button" data-i="${i}"><span class="n">${i + 1}</span><span>${s.t}</span></button></li>`
-  ).join('');
+      html`<li>
+        <button type="button" data-i="${i}">
+          <span class="n">${i + 1}</span><span>${s.t}</span>
+        </button>
+      </li>`
+  )}`;
   const btns = [...stepsEl.querySelectorAll('button')];
   const marks = [...root.querySelectorAll('.fl-svg [data-from]')];
   const $ = id => root.querySelector('#' + id);
-  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
   let cur = 0;
   let timer = null;
@@ -173,11 +227,9 @@
     $('fl-desc').textContent = s.d;
     $('fl-where').textContent = s.where;
     $('fl-cmd').textContent = s.cmd;
-    $('fl-terms').innerHTML =
-      '<span>Istilah terkait:</span>' +
-      s.terms
-        .map(t => `<button type="button" class="fl-term" data-go="${esc(t)}">${esc(t)}</button>`)
-        .join('');
+    $('fl-terms').innerHTML = html`<span>Istilah terkait:</span>${s.terms.map(
+      t => html`<button type="button" class="fl-term" data-go="${t}">${t}</button>`
+    )}`;
     $('fl-prev').disabled = cur === 0;
     $('fl-next').disabled = cur === STEPS.length - 1;
   }

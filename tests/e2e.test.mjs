@@ -58,6 +58,23 @@ test('pencarian mengarah ke Kamus dan mengosongkannya mengembalikan halaman asal
   await page.context().close();
 });
 
+test('sorotan pencarian tidak merusak entitas HTML dan tidak menyuntik elemen', async () => {
+  const page = await open(browser, { hash: '#/kamus' });
+  for (const q of ['amp', 'lt', '<b>', '"']) {
+    await page.fill('#q', q);
+    await page.waitForTimeout(350);
+    const res = await page.evaluate(() => ({
+      stray: /&(<mark>)/.test(document.getElementById('list').innerHTML),
+      injected: document.querySelectorAll('#list b:not(.n)').length,
+    }));
+    assert.equal(res.stray, false, `entitas rusak untuk "${q}"`);
+    if (q === '<b>')
+      assert.equal(res.injected, await page.locator('#list .ana b, #list .tip b').count());
+  }
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test('tautan istilah (data-go) membuka Kamus dan menyorot kartunya', async () => {
   const page = await open(browser, { hash: '#/beranda' });
   await page.locator('.top [data-go]').first().click();
