@@ -25,13 +25,13 @@ terpisah dari perubahan fitur supaya riwayat Git tetap mudah dibaca.
 
 ## Pemeriksaan
 
-| Perintah               | Isi                                                                                                 |
-| ---------------------- | --------------------------------------------------------------------------------------------------- |
-| `npm run verify`       | semua di bawah ini sekaligus (jalankan sebelum push)                                                |
-| `npm run format:check` | format Prettier                                                                                     |
+| Perintah               | Isi                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| `npm run verify`       | semua di bawah ini sekaligus (jalankan sebelum push)                                                    |
+| `npm run format:check` | format Prettier                                                                                         |
 | `npm run lint`         | pola berbahaya di JS (`debugger`, `var`, `==`, `innerHTML` dari template mentah) dan selektor CSS ganda |
-| `npm run check`        | berkas dirujuk ada, cache PWA lengkap, versi cocok, data istilah valid                              |
-| `npm test`             | tes unit `js/util.js` dan 15 tes e2e Playwright di `tests/`                                         |
+| `npm run check`        | berkas dirujuk ada, cache PWA lengkap, versi cocok, data istilah valid                                  |
+| `npm test`             | tes unit `js/util.js` dan 15 tes e2e Playwright di `tests/`                                             |
 
 Tes e2e memakai Playwright yang tidak masuk `package.json`. Di lokal pasang sekali dengan
 `npm install --no-save playwright && npx playwright install chromium`; di CI sudah otomatis.
