@@ -27,6 +27,12 @@ jobs:
       - name: Format (Prettier)
         run: npm run format:check
 
+      - name: Selisih format (hanya jika Prettier gagal)
+        if: failure()
+        run: |
+          npx prettier --write . > /dev/null
+          git --no-pager diff
+
       - name: Lint (pola berbahaya JS, selektor CSS ganda)
         run: npm run lint
 
