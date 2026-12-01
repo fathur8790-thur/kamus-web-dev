@@ -27,7 +27,10 @@ jobs:
       - name: Format (Prettier)
         run: npm run format:check
 
-      - name: Berkas, cache PWA, dan sintaks JS
+      - name: Lint (pola berbahaya JS, selektor CSS ganda)
+        run: npm run lint
+
+      - name: Berkas, cache PWA, versi, dan sintaks JS
         run: npm run check
 
   e2e:
