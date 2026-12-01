@@ -117,7 +117,7 @@
 </svg>`;
 
   root.innerHTML = `
-    <h2>Alur kerja GitHub</h2>
+    <h1>Alur kerja GitHub</h1>
     <p class="sub">Ikuti perjalanan satu perubahan, dari ide sampai tayang. Klik langkahnya atau pakai tombol panah.</p>
     <ol class="fl-steps" id="fl-steps"></ol>
     <div class="fl-stage" tabindex="0" role="region" aria-label="Diagram alur GitHub">${svg}</div>

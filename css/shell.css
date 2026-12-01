@@ -153,7 +153,7 @@ body::before {
 .sub-h {
   min-height: 30px;
   margin-top: 0.25rem;
-  font: 600 0.72rem var(--body);
+  font: 600 0.75rem var(--body);
   color: var(--muted);
   letter-spacing: 0.02em;
 }
@@ -162,7 +162,7 @@ body::before {
 }
 .side-nav small {
   margin-left: auto;
-  font: 500 0.7rem var(--mono);
+  font: 500 0.75rem var(--mono);
   color: var(--muted);
 }
 .side-nav .dot {
@@ -178,6 +178,9 @@ body::before {
   border-top: 1px solid var(--line);
   font-size: 0.8rem;
   color: var(--muted);
+}
+.side-foot small {
+  font-size: 0.78rem;
 }
 .side-foot b {
   margin-left: 0.2rem;
@@ -336,4 +339,50 @@ body::before {
   border-top: 1px solid var(--line);
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+/* target sentuh: area klik minimal 44px tanpa mengubah ukuran ikon */
+.know::after,
+.cat-quiz::after {
+  content: '';
+  position: absolute;
+  inset: -0.7rem;
+}
+.cat-quiz {
+  position: relative;
+}
+.side .logo {
+  min-height: 1.75rem;
+}
+@media (pointer: coarse), (max-width: 36rem) {
+  .icon-btn,
+  .side-open,
+  .chip,
+  .jl-tabs button,
+  .fl-steps button,
+  .reset-btn,
+  .ex summary,
+  .page-tab,
+  .jl-term,
+  .fl-term,
+  .search input,
+  .app-menu-panel button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  .filters .sw {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .filters .sw input {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .side-nav a,
+  .sub-h,
+  .grp-h {
+    min-height: 2.75rem;
+  }
 }

@@ -59,20 +59,20 @@ const KamusNav = (() => {
       <ul>
         <li><a href="#/beranda" data-r="beranda" title="Beranda">${svg('home')}<span class="lbl">Beranda</span></a></li>
         <li class="grp" data-g="belajar">
-          <button type="button" class="grp-h" aria-expanded="true" data-def="#/belajar/jalur" title="Belajar">${svg('learn')}<span class="lbl">Belajar</span>${svg('caret')}</button>
-          <ul>
+          <button type="button" class="grp-h" aria-expanded="true" aria-controls="g-belajar" data-def="#/belajar/jalur" title="Belajar">${svg('learn')}<span class="lbl">Belajar</span>${svg('caret')}</button>
+          <ul id="g-belajar">
             <li><a href="#/belajar/jalur" data-r="belajar/jalur">Jalur belajar</a></li>
             <li><a href="#/belajar/alur" data-r="belajar/alur">Alur GitHub</a></li>
           </ul>
         </li>
         <li class="grp" data-g="kamus">
-          <button type="button" class="grp-h" aria-expanded="true" data-def="#/kamus" title="Kamus">${svg('dict')}<span class="lbl">Kamus</span>${svg('caret')}</button>
-          <ul>
+          <button type="button" class="grp-h" aria-expanded="true" aria-controls="g-kamus" data-def="#/kamus" title="Kamus">${svg('dict')}<span class="lbl">Kamus</span>${svg('caret')}</button>
+          <ul id="g-kamus">
             <li><a href="#/kamus" data-r="kamus">Semua istilah <small>${TERMS.length}</small></a></li>
             ${GROUPS.map(
               (g, gi) => `<li class="sub" data-s="${gi}">
-              <button type="button" class="sub-h" aria-expanded="false">${esc(g.n)}${svg('caret')}</button>
-              <ul>${g.cats
+              <button type="button" class="sub-h" aria-expanded="false" aria-controls="s-${gi}">${esc(g.n)}${svg('caret')}</button>
+              <ul id="s-${gi}">${g.cats
                 .map(
                   k =>
                     `<li><a href="#/kamus/${k}" data-r="kamus/${k}" style="--c:var(--c-${k})"><i class="dot"></i>${esc(catName(k))} <small>${count(k)}</small></a></li>`

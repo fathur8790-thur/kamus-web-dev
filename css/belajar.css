@@ -19,6 +19,7 @@
 }
 .jl-tabs button small {
   font-family: var(--mono);
+  font-size: 0.75rem;
   margin-left: 0.3rem;
 }
 .jl-tabs button[aria-pressed='true'] {
@@ -244,7 +245,7 @@
   max-width: 44%;
   text-align: center;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.25;
 }
 .rel-c {
