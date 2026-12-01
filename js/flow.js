@@ -117,6 +117,7 @@
 </svg>`;
 
   root.innerHTML = `
+    <p class="sec-label" aria-hidden="true"><b>02</b> Belajar</p>
     <h1>Alur kerja GitHub</h1>
     <p class="sub">Ikuti perjalanan satu perubahan, dari ide sampai tayang. Klik langkahnya atau pakai tombol panah.</p>
     <ol class="fl-steps" id="fl-steps"></ol>
