@@ -33,6 +33,17 @@ if (manifest.start_url && !existsSync(clean(manifest.start_url))) {
   errors.push(`manifest: start_url tidak ada: ${manifest.start_url}`);
 }
 
+// 2b. Versi: nama cache service worker harus mengikuti package.json (npm run bump)
+{
+  const v = JSON.parse(read('package.json')).version.split('.');
+  const expected = `kamus-web-v${v[0]}-${v[1]}`;
+  const actual = read('sw.js').match(/const VERSION = '([^']+)'/)?.[1];
+  if (actual !== expected)
+    errors.push(
+      `sw.js VERSION (${actual}) tidak cocok dengan package.json (${expected}); jalankan npm run bump`
+    );
+}
+
 // 3. Service worker: semua entri PRECACHE ada, dan semua css/js/icons terdaftar
 const sw = read('sw.js');
 const block = sw.split('const PRECACHE')[1]?.split('];')[0] ?? '';

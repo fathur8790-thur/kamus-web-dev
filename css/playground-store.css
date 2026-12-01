@@ -12,14 +12,6 @@
 .store button {
   cursor: pointer;
 }
-.store-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 18px;
-  border-bottom: 1px solid #edf0f4;
-  gap: 12px;
-}
 .store-logo {
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -46,9 +38,6 @@
   border: 1px solid #e5e9f0;
   border-radius: 8px;
   padding: 7px 9px !important;
-}
-.store-mobile-menu {
-  display: none;
 }
 .store-hero {
   padding: 25px 20px;
@@ -142,12 +131,6 @@
 .store-section-head span {
   font-size: 10px;
   color: #5269d0;
-}
-.store-categories {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
 }
 .store-categories button {
   border: 1px solid #e7eaf0;
@@ -310,6 +293,7 @@
   text-decoration: underline;
 }
 .store-mobile-menu {
+  display: none;
   border: 1px solid #e5e9f0;
   background: #fff;
   border-radius: 8px;
@@ -438,6 +422,12 @@
   }
 }
 .store-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #edf0f4;
+  gap: 12px;
   position: sticky !important;
   top: 0;
   z-index: 5;
@@ -530,6 +520,10 @@
   background: #edf1ff;
 }
 .store-categories {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
   align-items: center;
 }
 .store-sort {

@@ -33,13 +33,11 @@ body::before {
   max-width: none;
   padding-inline: 1.5rem;
 }
-
 /* sidebar */
 .side {
   position: sticky;
   top: 0;
   align-self: start;
-  height: 100vh;
   height: 100dvh;
   z-index: 55;
   display: flex;
@@ -57,14 +55,6 @@ body::before {
   justify-content: space-between;
   gap: 0.4rem;
   padding: 0.15rem 0.35rem 0.6rem;
-}
-.side .logo {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--ink);
-  text-decoration: none;
-  min-width: 0;
 }
 .side .logo .lbl,
 .side .lbl {
@@ -190,7 +180,6 @@ body::before {
 .side-foot .meter {
   margin-top: 0.35rem;
 }
-
 /* ciut: hanya ikon */
 .app.is-mini .side {
   padding-inline: 0.5rem;
@@ -216,7 +205,6 @@ body::before {
 .app.is-mini .side .logo b {
   font-size: 1.15rem;
 }
-
 /* halaman */
 .view > .panel:first-child,
 .view > .section-tools:first-child {
@@ -238,7 +226,6 @@ body::before {
   z-index: 54;
   background: rgb(20 18 15 / 55%);
 }
-
 /* HP dan tablet kecil: sidebar jadi laci */
 @media (max-width: 57rem) {
   .app {
@@ -291,7 +278,6 @@ body::before {
     transition: none;
   }
 }
-
 /* menu aplikasi (pasang, perbarui, muat ulang) */
 .app-menu {
   position: relative;
@@ -340,7 +326,6 @@ body::before {
   font-size: 0.78rem;
   color: var(--muted);
 }
-
 /* target sentuh: area klik minimal 44px tanpa mengubah ukuran ikon */
 .know::after,
 .cat-quiz::after {
@@ -352,6 +337,12 @@ body::before {
   position: relative;
 }
 .side .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
   min-height: 1.75rem;
 }
 @media (pointer: coarse), (max-width: 36rem) {
@@ -386,7 +377,6 @@ body::before {
     min-height: 2.75rem;
   }
 }
-
 /* label bagian: bintang empat titik, nomor, nama */
 .sec-label {
   display: flex;

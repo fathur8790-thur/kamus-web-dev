@@ -5,17 +5,6 @@
 html {
   scroll-padding-top: 5.5rem;
 }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 16px/1.6 var(--body);
-  padding-block: 0 4rem;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
 body::before {
   content: '';
   position: fixed;
@@ -70,6 +59,15 @@ button {
   box-shadow: 0 0 0 2px var(--surface);
 }
 body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--body);
+  padding-block: 0 4rem;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
   font-size: 15px;
   line-height: 1.65;
 }
