@@ -104,6 +104,7 @@
 }
 .score small {
   color: var(--muted);
+  font-size: 0.8rem;
 }
 .meter {
   height: 6px;
@@ -132,6 +133,7 @@
   border-radius: 14px;
   padding: 1.1rem 1.2rem;
 }
+.panel h1,
 .panel h2 {
   font-size: 1.1rem;
 }
@@ -343,6 +345,7 @@
   padding: 1rem 1.1rem;
   box-shadow: 0 5px 18px #1b2b4808;
 }
+.panel h1,
 .panel h2 {
   font-size: 1.02rem;
 }

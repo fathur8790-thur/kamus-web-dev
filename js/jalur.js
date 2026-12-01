@@ -25,7 +25,7 @@
   }
 
   root.innerHTML = `
-    <h2>Jalur belajar</h2>
+    <h1>Jalur belajar</h1>
     <p class="sub">Pilih tingkatmu, lalu ikuti langkahnya satu per satu. Tanda paham ikut tersimpan di kartu istilah.</p>
     <div class="jl-tabs" role="group" aria-label="Tingkat"></div>
     <div class="jl-body" aria-live="polite"></div>`;
