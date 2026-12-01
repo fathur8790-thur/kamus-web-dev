@@ -11,11 +11,6 @@
       return new Set();
     }
   };
-  const esc = s =>
-    String(s).replace(
-      /[&<>"]/g,
-      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
-    );
   let level = LEVELS[0].k;
   try {
     const saved = localStorage.getItem(TAB);
@@ -39,27 +34,46 @@
       const all = l.steps.flatMap(s => s.terms);
       return [all.filter(t => known.has(t)).length, all.length];
     };
-    tabs.innerHTML = LEVELS.map(l => {
+    tabs.innerHTML = html`${LEVELS.map(l => {
       const [a, b] = count(l);
-      return `<button type="button" data-k="${l.k}" aria-pressed="${l.k === level}">${l.n} <small>${a}/${b}</small></button>`;
-    }).join('');
+      return html`<button type="button" data-k="${l.k}" aria-pressed="${l.k === level}">
+        ${l.n} <small>${a}/${b}</small>
+      </button>`;
+    })}`;
     const l = LEVELS.find(x => x.k === level);
     const [a, b] = count(l);
-    body.innerHTML =
-      `<p class="jl-s">${esc(l.s)}</p><div class="jl-meter" role="img" aria-label="${a} dari ${b} istilah dipahami"><i style="width:${(a / b) * 100}%"></i></div>` +
-      '<ol class="jl-steps">' +
-      l.steps
-        .map((st, i) => {
+    body.innerHTML = html`<p class="jl-s">${l.s}</p>
+      <div class="jl-meter" role="img" aria-label="${a} dari ${b} istilah dipahami">
+        <i style="width:${(a / b) * 100}%"></i>
+      </div>
+      <ol class="jl-steps">
+        ${l.steps.map((st, i) => {
           const done = st.terms.filter(t => known.has(t)).length;
-          return `<li><div class="jl-h"><span class="n">${i + 1}</span><b>${esc(st.t)}</b><small>${done}/${st.terms.length}</small></div><div class="jl-terms">${st.terms
-            .map(
-              t =>
-                `<button type="button" class="jl-term${known.has(t) ? ' ok' : ''}" data-go="${esc(t)}">${known.has(t) ? '<span aria-hidden="true">✓ </span><span class="sr">Sudah paham: </span>' : ''}${esc(t)}</button>`
-            )
-            .join('')}</div></li>`;
-        })
-        .join('') +
-      '</ol>';
+          return html`<li>
+            <div class="jl-h">
+              <span class="n">${i + 1}</span><b>${st.t}</b><small>${done}/${st.terms.length}</small>
+            </div>
+            <div class="jl-terms">
+              ${st.terms.map(
+                t =>
+                  html`<button
+                    type="button"
+                    class="jl-term${known.has(t) ? ' ok' : ''}"
+                    data-go="${t}"
+                  >
+                    ${
+                      known.has(t)
+                        ? raw(
+                            '<span aria-hidden="true">✓ </span><span class="sr">Sudah paham: </span>'
+                          )
+                        : ''
+                    }${t}
+                  </button>`
+              )}
+            </div>
+          </li>`;
+        })}
+      </ol>`;
   }
 
   tabs.addEventListener('click', e => {

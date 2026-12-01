@@ -138,21 +138,37 @@ document.addEventListener(
       const ang = -Math.PI / 2 + (k * 2 * Math.PI) / n;
       return { x: 50 + 36 * Math.cos(ang), y: 50 + 36 * Math.sin(ang) };
     };
-    const lines = ns
-      .map((_, k) => {
-        const p = pos(k);
-        return `<line${KamusRel.similar(i, ns[k]) ? ' class="sim"' : ''} x1="50" y1="50" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}"/>`;
-      })
-      .join('');
-    const nodes = ns
-      .map((j, k) => {
-        const p = pos(k);
-        const t = TERMS[j];
-        return `<button type="button" class="rel-n" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;--c:var(--c-${t.c})" data-go="${t.t.replace(/"/g, '&quot;')}" title="${t.t.replace(/"/g, '&quot;')}">${t.t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</button>`;
-      })
-      .join('');
-    const me = TERMS[i].t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-    box.innerHTML = `<div class="rel-map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${lines}</svg><span class="rel-c">${me}</span>${nodes}</div><p class="ex-note">Garis lurus: istilah saling menyebut di definisinya. Garis putus-putus: topiknya mirip. Klik istilah untuk membukanya.</p>`;
+    const lines = ns.map((_, k) => {
+      const p = pos(k);
+      return html`<line${KamusRel.similar(i, ns[k]) ? raw(' class="sim"') : ''}
+        x1="50"
+        y1="50"
+        x2="${p.x.toFixed(1)}"
+        y2="${p.y.toFixed(1)}"
+      />`;
+    });
+    const nodes = ns.map((j, k) => {
+      const p = pos(k);
+      const t = TERMS[j];
+      return html`<button
+        type="button"
+        class="rel-n"
+        style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;--c:var(--c-${t.c})"
+        data-go="${t.t}"
+        title="${t.t}"
+      >
+        ${t.t}
+      </button>`;
+    });
+    box.innerHTML = html`<div class="rel-map">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          ${lines}</svg
+        ><span class="rel-c">${TERMS[i].t}</span>${nodes}
+      </div>
+      <p class="ex-note">
+        Garis lurus: istilah saling menyebut di definisinya. Garis putus-putus: topiknya mirip. Klik
+        istilah untuk membukanya.
+      </p>`;
   },
   true
 );

@@ -3,11 +3,6 @@
   if (typeof TERMS === 'undefined' || typeof CATS === 'undefined') return;
   const N = 5;
   const STOP = new Set(['vs', 'dan', 'di', 'ke', 'the', 'and', 'dari', 'atau']);
-  const esc = s =>
-    String(s).replace(
-      /[&<>"]/g,
-      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
-    );
   const shuffle = a => {
     const r = a.slice();
     for (let i = r.length - 1; i > 0; i--) {
@@ -73,13 +68,14 @@
 
   function ask() {
     const x = qs[idx];
-    body.innerHTML = `
-      <p class="kuis-n">Soal ${idx + 1} dari ${qs.length}</p>
+    body.innerHTML = html` <p class="kuis-n">Soal ${idx + 1} dari ${qs.length}</p>
       <p class="kuis-q">Istilah apakah ini?</p>
-      <blockquote class="kuis-d">${esc(x.q)}</blockquote>
-      <div class="kuis-opts" role="group" aria-label="Pilihan jawaban">${x.opts
-        .map((o, i) => `<button type="button" class="kuis-o" data-i="${i}">${esc(o.t)}</button>`)
-        .join('')}</div>
+      <blockquote class="kuis-d">${x.q}</blockquote>
+      <div class="kuis-opts" role="group" aria-label="Pilihan jawaban">
+        ${x.opts.map(
+          (o, i) => html`<button type="button" class="kuis-o" data-i="${i}">${o.t}</button>`
+        )}
+      </div>
       <p class="kuis-fb" role="status"></p>
       <div class="kuis-act"></div>`;
     body.querySelector('.kuis-o').focus();
@@ -104,27 +100,32 @@
     });
     body.querySelector('.kuis-fb').innerHTML = ok
       ? 'Benar.'
-      : `Belum tepat. Jawabannya: <b>${esc(x.t.t)}</b>.`;
+      : html`Belum tepat. Jawabannya: <b>${x.t.t}</b>.`;
     const last = idx === qs.length - 1;
     const act = body.querySelector('.kuis-act');
-    act.innerHTML = `<button type="button" class="reset-btn" id="kuis-next">${last ? 'Lihat hasil' : 'Soal berikutnya →'}</button>`;
+    act.innerHTML = html`<button type="button" class="reset-btn" id="kuis-next">
+      ${last ? 'Lihat hasil' : 'Soal berikutnya →'}
+    </button>`;
     act.firstChild.focus();
   }
 
   function result() {
     title.textContent = 'Hasil: ' + cat.n;
-    body.innerHTML = `
-      <p class="kuis-score"><b>${score}</b> dari ${qs.length} benar</p>
+    body.innerHTML = html` <p class="kuis-score"><b>${score}</b> dari ${qs.length} benar</p>
       ${
         wrong.length
-          ? `<p>Istilah yang perlu diulang:</p><div class="jl-terms">${wrong
-              .map(
-                t => `<button type="button" class="jl-term" data-go="${esc(t)}">${esc(t)}</button>`
-              )
-              .join('')}</div>`
-          : '<p>Semua benar. Kamu bisa menandai istilah kategori ini sebagai paham.</p>'
+          ? html`<p>Istilah yang perlu diulang:</p>
+            <div class="jl-terms">
+              ${wrong.map(
+                t => html`<button type="button" class="jl-term" data-go="${t}">${t}</button>`
+              )}
+            </div>`
+          : raw('<p>Semua benar. Kamu bisa menandai istilah kategori ini sebagai paham.</p>')
       }
-      <div class="kuis-act"><button type="button" class="reset-btn" id="kuis-again">Ulangi dengan soal baru</button> <button type="button" class="reset-btn" id="kuis-close">Tutup</button></div>`;
+      <div class="kuis-act">
+        <button type="button" class="reset-btn" id="kuis-again">Ulangi dengan soal baru</button>
+        <button type="button" class="reset-btn" id="kuis-close">Tutup</button>
+      </div>`;
     body.querySelector('#kuis-again').focus();
   }
 

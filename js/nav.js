@@ -23,11 +23,6 @@ const KamusNav = (() => {
       }
     },
   };
-  const esc = s =>
-    String(s).replace(
-      /[&<>"]/g,
-      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
-    );
 
   const GROUPS = [
     { n: 'Fondasi', cats: ['dasar', 'layout', 'css', 'uiux'] },
@@ -44,49 +39,103 @@ const KamusNav = (() => {
     caret: '<path d="m6 9 6 6 6-6"/>',
     chev: '<path d="m15 6-6 6 6 6"/>',
   };
+  // ICON berisi konstanta tepercaya di berkas ini, jadi boleh mentah
   const svg = k =>
-    `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[k]}</svg>`;
+    raw(
+      `<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON[k]}</svg>`
+    );
   const catName = k => (CATS.find(c => c.k === k) || {}).n || k;
   const count = k => TERMS.filter(t => t.c === k).length;
 
   // ---------- sidebar markup
-  side.innerHTML = `
-    <div class="side-head">
-      <a class="logo" href="#/beranda" aria-label="Kamus Web Dev, ke Beranda"><b>&lt;/&gt;</b><span class="lbl">Kamus Web Dev</span></a>
-      <button type="button" class="side-toggle" id="side-toggle" aria-label="Ciutkan menu" aria-expanded="true">${svg('chev')}</button>
+  side.innerHTML = html` <div class="side-head">
+      <a class="logo" href="#/beranda" aria-label="Kamus Web Dev, ke Beranda"
+        ><b>&lt;/&gt;</b><span class="lbl">Kamus Web Dev</span></a
+      >
+      <button
+        type="button"
+        class="side-toggle"
+        id="side-toggle"
+        aria-label="Ciutkan menu"
+        aria-expanded="true"
+      >
+        ${svg('chev')}
+      </button>
     </div>
     <nav class="side-nav" aria-label="Menu utama">
       <ul>
-        <li><a href="#/beranda" data-r="beranda" title="Beranda">${svg('home')}<span class="lbl">Beranda</span></a></li>
+        <li>
+          <a href="#/beranda" data-r="beranda" title="Beranda"
+            >${svg('home')}<span class="lbl">Beranda</span></a
+          >
+        </li>
         <li class="grp" data-g="belajar">
-          <button type="button" class="grp-h" aria-expanded="true" aria-controls="g-belajar" data-def="#/belajar/jalur" title="Belajar">${svg('learn')}<span class="lbl">Belajar</span>${svg('caret')}</button>
+          <button
+            type="button"
+            class="grp-h"
+            aria-expanded="true"
+            aria-controls="g-belajar"
+            data-def="#/belajar/jalur"
+            title="Belajar"
+          >
+            ${svg('learn')}<span class="lbl">Belajar</span>${svg('caret')}
+          </button>
           <ul id="g-belajar">
             <li><a href="#/belajar/jalur" data-r="belajar/jalur">Jalur belajar</a></li>
             <li><a href="#/belajar/alur" data-r="belajar/alur">Alur GitHub</a></li>
           </ul>
         </li>
         <li class="grp" data-g="kamus">
-          <button type="button" class="grp-h" aria-expanded="true" aria-controls="g-kamus" data-def="#/kamus" title="Kamus">${svg('dict')}<span class="lbl">Kamus</span>${svg('caret')}</button>
+          <button
+            type="button"
+            class="grp-h"
+            aria-expanded="true"
+            aria-controls="g-kamus"
+            data-def="#/kamus"
+            title="Kamus"
+          >
+            ${svg('dict')}<span class="lbl">Kamus</span>${svg('caret')}
+          </button>
           <ul id="g-kamus">
-            <li><a href="#/kamus" data-r="kamus">Semua istilah <small>${TERMS.length}</small></a></li>
+            <li>
+              <a href="#/kamus" data-r="kamus">Semua istilah <small>${TERMS.length}</small></a>
+            </li>
             ${GROUPS.map(
-              (g, gi) => `<li class="sub" data-s="${gi}">
-              <button type="button" class="sub-h" aria-expanded="false" aria-controls="s-${gi}">${esc(g.n)}${svg('caret')}</button>
-              <ul id="s-${gi}">${g.cats
-                .map(
-                  k =>
-                    `<li><a href="#/kamus/${k}" data-r="kamus/${k}" style="--c:var(--c-${k})"><i class="dot"></i>${esc(catName(k))} <small>${count(k)}</small></a></li>`
-                )
-                .join('')}</ul>
-            </li>`
-            ).join('')}
+              (g, gi) =>
+                html`<li class="sub" data-s="${gi}">
+                  <button type="button" class="sub-h" aria-expanded="false" aria-controls="s-${gi}">
+                    ${g.n}${svg('caret')}
+                  </button>
+                  <ul id="s-${gi}">
+                    ${g.cats.map(
+                      k =>
+                        html`<li>
+                          <a href="#/kamus/${k}" data-r="kamus/${k}" style="--c:var(--c-${k})"
+                            ><i class="dot"></i>${catName(k)} <small>${count(k)}</small></a
+                          >
+                        </li>`
+                    )}
+                  </ul>
+                </li>`
+            )}
           </ul>
         </li>
-        <li><a href="#/playground" data-r="playground" title="Website Playground">${svg('play')}<span class="lbl">Playground</span></a></li>
-        <li><a href="#/progres" data-r="progres" title="Progres & data">${svg('prog')}<span class="lbl">Progres &amp; data</span></a></li>
+        <li>
+          <a href="#/playground" data-r="playground" title="Website Playground"
+            >${svg('play')}<span class="lbl">Playground</span></a
+          >
+        </li>
+        <li>
+          <a href="#/progres" data-r="progres" title="Progres & data"
+            >${svg('prog')}<span class="lbl">Progres &amp; data</span></a
+          >
+        </li>
       </ul>
     </nav>
-    <div class="side-foot lbl"><small>Sudah dipahami</small><b id="side-kn">0</b><small> / ${TERMS.length}</small><div class="meter"><i id="side-mt"></i></div></div>`;
+    <div class="side-foot lbl">
+      <small>Sudah dipahami</small><b id="side-kn">0</b><small> / ${TERMS.length}</small>
+      <div class="meter"><i id="side-mt"></i></div>
+    </div>`;
 
   const views = [...document.querySelectorAll('.view')];
   const links = [...side.querySelectorAll('a[data-r]')];

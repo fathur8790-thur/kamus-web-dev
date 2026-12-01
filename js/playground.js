@@ -3,11 +3,6 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const esc = s =>
-    String(s).replace(
-      /[&<>"']/g,
-      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
-    );
   const ls = {
     g(k) {
       try {
@@ -130,22 +125,45 @@
     const d = data[selected];
     if (!d) return;
     highlight(selected);
-    const rel = d.related
-      .map(x => {
-        const t = resolveTerm(x);
-        return t
-          ? `<button type="button" data-related="${esc(t.t)}" title="Buka “${esc(t.t)}” di Kamus">${esc(x)}</button>`
-          : `<button type="button" disabled title="Belum ada di Kamus">${esc(x)}</button>`;
-      })
-      .join('');
+    const rel = d.related.map(x => {
+      const t = resolveTerm(x);
+      return t
+        ? html`<button type="button" data-related="${t.t}" title="Buka “${t.t}” di Kamus">
+            ${x}
+          </button>`
+        : html`<button type="button" disabled title="Belum ada di Kamus">${x}</button>`;
+    });
     const demo = DEMO[selected];
-    inspector.innerHTML = `<div class="pg-label">${esc(d.type)}</div><h3>${esc(d.name)}</h3><p>${esc(d.desc)}</p>
-      <div class="pg-info-block"><strong>Fungsi utama</strong><ul>${d.func.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="pg-info-block"><strong>Cara kerja</strong><p>${esc(d.how)}</p></div>
-      <div class="pg-info-block"><strong>Teknologi terkait</strong><p>${esc(d.tech)}</p></div>
-      <div class="pg-info-block"><strong>Contoh penggunaan</strong><p>${esc(d.use)}</p></div>
-      ${demo ? `<button type="button" class="pg-demo" data-demo="${selected}">▶ ${demo}</button>` : ''}
-      <div class="pg-info-block"><strong>Istilah terkait (buka di Kamus)</strong><div class="pg-related">${rel}</div></div>`;
+    inspector.innerHTML = html`<div class="pg-label">${d.type}</div>
+      <h3>${d.name}</h3>
+      <p>${d.desc}</p>
+      <div class="pg-info-block">
+        <strong>Fungsi utama</strong>
+        <ul>
+          ${d.func.map(x => html`<li>${x}</li>`)}
+        </ul>
+      </div>
+      <div class="pg-info-block">
+        <strong>Cara kerja</strong>
+        <p>${d.how}</p>
+      </div>
+      <div class="pg-info-block">
+        <strong>Teknologi terkait</strong>
+        <p>${d.tech}</p>
+      </div>
+      <div class="pg-info-block">
+        <strong>Contoh penggunaan</strong>
+        <p>${d.use}</p>
+      </div>
+      ${
+        demo
+          ? html`<button type="button" class="pg-demo" data-demo="${selected}">▶ ${demo}</button>`
+          : ''
+      }
+      <div class="pg-info-block">
+        <strong>Istilah terkait (buka di Kamus)</strong>
+        <div class="pg-related">${rel}</div>
+      </div>`;
     renderCode();
     status.textContent = `Komponen aktif: ${d.name}`;
   }
@@ -242,9 +260,28 @@
     if (!p) return;
     current = name;
     dq = 1;
-    detail.innerHTML = `<nav class="sd-crumb" aria-label="Breadcrumb"><button type="button" data-home>Home</button><span>›</span><button type="button" data-products>Products</button><span>›</span><span aria-current="page">${esc(name)}</span></nav>
-      <div class="sd-grid"><div class="sd-art"><b>${p.icon}</b></div><div><h3>${esc(name)}</h3><p class="sd-price">${rp(p.price)}</p><p>${esc(p.desc)}</p><ul>${p.spec.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-      <div class="sd-qty"><button type="button" data-dq="-1" aria-label="Kurangi jumlah">−</button><b id="sd-q" aria-live="polite">1</b><button type="button" data-dq="1" aria-label="Tambah jumlah">+</button></div><button type="button" class="store-primary" data-detail-add>Add to bag</button></div></div>`;
+    detail.innerHTML = html`<nav class="sd-crumb" aria-label="Breadcrumb">
+        <button type="button" data-home>Home</button><span>›</span
+        ><button type="button" data-products>Products</button><span>›</span
+        ><span aria-current="page">${name}</span>
+      </nav>
+      <div class="sd-grid">
+        <div class="sd-art"><b>${p.icon}</b></div>
+        <div>
+          <h3>${name}</h3>
+          <p class="sd-price">${rp(p.price)}</p>
+          <p>${p.desc}</p>
+          <ul>
+            ${p.spec.map(x => html`<li>${x}</li>`)}
+          </ul>
+          <div class="sd-qty">
+            <button type="button" data-dq="-1" aria-label="Kurangi jumlah">−</button
+            ><b id="sd-q" aria-live="polite">1</b
+            ><button type="button" data-dq="1" aria-label="Tambah jumlah">+</button>
+          </div>
+          <button type="button" class="store-primary" data-detail-add>Add to bag</button>
+        </div>
+      </div>`;
     home.hidden = true;
     detail.hidden = false;
     setUrl('/products/' + p.slug);
@@ -454,13 +491,21 @@
       return;
     }
     let total = 0;
-    const rows = [...cart]
-      .map(([n, q]) => {
-        total += CATALOG[n].price * q;
-        return `<li><span>${esc(n)}<br><small>${rp(CATALOG[n].price)}</small></span><span class="q"><button type="button" data-dec="${esc(n)}" aria-label="Kurangi ${esc(n)}">−</button><b>${q}</b><button type="button" data-inc="${esc(n)}" aria-label="Tambah ${esc(n)}">+</button></span></li>`;
-      })
-      .join('');
-    body.innerHTML = `<ul>${rows}</ul><div class="sum"><span>Subtotal</span><span>${rp(total)}</span></div><p>Ini demo front-end: tidak ada pembayaran atau pesanan yang dibuat.</p>`;
+    const rows = [...cart].map(([n, q]) => {
+      total += CATALOG[n].price * q;
+      return html`<li>
+        <span>${n}<br /><small>${rp(CATALOG[n].price)}</small></span
+        ><span class="q"
+          ><button type="button" data-dec="${n}" aria-label="Kurangi ${n}">−</button><b>${q}</b
+          ><button type="button" data-inc="${n}" aria-label="Tambah ${n}">+</button></span
+        >
+      </li>`;
+    });
+    body.innerHTML = html`<ul>
+        ${rows}
+      </ul>
+      <div class="sum"><span>Subtotal</span><span>${rp(total)}</span></div>
+      <p>Ini demo front-end: tidak ada pembayaran atau pesanan yang dibuat.</p>`;
     $('#pg-modal-clear', back).hidden = false;
   }
   function openModal() {

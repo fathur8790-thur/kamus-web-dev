@@ -23,6 +23,25 @@ Prettier mengatur format (konfigurasi di `.prettierrc.json`, juga otomatis saat 
 Menjalankan `npm run format` pertama kali akan mengubah banyak baris sekaligus. Commit hasilnya
 terpisah dari perubahan fitur supaya riwayat Git tetap mudah dibaca.
 
+## Pemeriksaan
+
+| Perintah               | Isi                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------- |
+| `npm run verify`       | semua di bawah ini sekaligus (jalankan sebelum push)                                                |
+| `npm run format:check` | format Prettier                                                                                     |
+| `npm run lint`         | pola berbahaya di JS (`debugger`, `var`, `==`, `innerHTML` dari template mentah) dan selektor CSS ganda |
+| `npm run check`        | berkas dirujuk ada, cache PWA lengkap, versi cocok, data istilah valid                              |
+| `npm test`             | tes unit `js/util.js` dan 15 tes e2e Playwright di `tests/`                                         |
+
+Tes e2e memakai Playwright yang tidak masuk `package.json`. Di lokal pasang sekali dengan
+`npm install --no-save playwright && npx playwright install chromium`; di CI sudah otomatis.
+
+### Menulis HTML dari data
+
+Jangan menyusun `innerHTML` dengan template biasa. Pakai `html` dari `js/util.js`: nilai di dalam
+`${...}` otomatis di-escape, array dan template `html` bersarang aman, dan `raw('...')`adalah satu-satunya
+jalan untuk HTML mentah (hanya untuk konstanta tepercaya).`npm run lint` menolak template mentah.
+
 ## Struktur
 
 ```
@@ -50,6 +69,7 @@ js/
     components.js           penjelasan + contoh kode tiap komponen Playground
     catalog.js              produk toko demo
     quiz.js                 soal mode Practice
+  util.js                   html`` (escape otomatis), raw(), esc(); dimuat paling awal
   flow.js                   peta interaktif Alur kerja GitHub (css/flow.css)
   nav.js                    sidebar + router hash (#/beranda, #/kamus/<kategori>, #/playground, dst.)
   kamus.js                  logika halaman Kamus
@@ -93,8 +113,9 @@ tambah token warna `--c-<k>` (terang dan gelap) di `css/tokens.css`, lalu daftar
 
 ## Saat mengubah berkas
 
-Naikkan `VERSION` di `sw.js` supaya pengguna PWA menerima versi baru. Jika menambah berkas
-CSS/JS, tambahkan juga ke daftar `PRECACHE` di `sw.js`.
+Jalankan `npm run bump` supaya pengguna PWA menerima versi baru. Perintah ini menaikkan versi di
+`package.json` dan nama cache di `sw.js` sekaligus (`npm run check` menolak kalau keduanya beda).
+Jika menambah berkas CSS/JS, tambahkan juga ke daftar `PRECACHE` di `sw.js`.
 
 ## Deploy
 
