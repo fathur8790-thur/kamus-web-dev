@@ -203,7 +203,8 @@ test('aksesibilitas: tombol punya nama, teks nyata >= 12px, fokus keyboard terli
       .map(e => e.id || e.className);
     const tiny = [];
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let n; (n = w.nextNode()); ) {
+    let n;
+    while ((n = w.nextNode())) {
       const e = n.parentElement;
       if (!n.textContent.trim() || !vis(e) || e.closest('script,style,svg,iframe,#playground'))
         continue;
