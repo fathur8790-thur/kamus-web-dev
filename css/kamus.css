@@ -52,6 +52,18 @@
   border-color: var(--ok);
   color: var(--surface);
 }
+.know-ck {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.45) rotate(-25deg);
+  transition:
+    transform 0.24s var(--ease),
+    opacity 0.18s var(--ease);
+}
+.card.known .know-ck {
+  opacity: 1;
+  transform: none;
+}
 mark {
   background: var(--mark);
   color: inherit;
@@ -280,6 +292,9 @@ footer {
   color: var(--muted);
 }
 .ex-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   min-height: 24px;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -291,6 +306,38 @@ footer {
 }
 .ex-copy:hover {
   border-color: var(--accent);
+}
+.ex-copy.copied {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.ex-copy-ic {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.ex-copy-ic svg {
+  position: absolute;
+  inset: 0;
+  width: 14px;
+  height: 14px;
+  transition:
+    transform 0.28s var(--ease),
+    opacity 0.2s var(--ease);
+}
+.ex-copy-ic .ck {
+  opacity: 0;
+  transform: scale(0.4) rotate(-35deg);
+  stroke: var(--ok);
+}
+.ex-copy.copied .ex-copy-ic .cp {
+  opacity: 0;
+  transform: scale(0.4) rotate(35deg);
+}
+.ex-copy.copied .ex-copy-ic .ck {
+  opacity: 1;
+  transform: none;
 }
 .ex-code {
   margin: 0;

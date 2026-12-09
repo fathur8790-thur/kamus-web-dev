@@ -94,3 +94,287 @@ body {
 main:focus {
   outline: none;
 }
+
+/* #01 Button press: umpan balik taktil ringan untuk tombol interaktif */
+.page-tab,
+.reset-btn,
+.cat-quiz,
+.pg-link,
+.pg-demo,
+.know,
+.ex-copy,
+.kuis-o,
+.jl-term,
+.fl-term,
+.icon-btn,
+.side-toggle,
+.pg-practice button,
+.store-primary {
+  transition:
+    transform 0.12s var(--ease),
+    background-color 0.16s var(--ease),
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+.page-tab:active:not(:disabled),
+.reset-btn:active:not(:disabled),
+.cat-quiz:active:not(:disabled),
+.pg-link:active:not(:disabled),
+.pg-demo:active:not(:disabled),
+.know:active:not(:disabled),
+.ex-copy:active:not(:disabled),
+.kuis-o:active:not(:disabled),
+.jl-term:active:not(:disabled),
+.fl-term:active:not(:disabled),
+.fl-steps button:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.side-toggle:active:not(:disabled),
+.pg-practice button:active:not(:disabled),
+.store-primary:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* #02 Sliding tab indicator */
+.has-tab-ind {
+  position: relative;
+  isolation: isolate;
+}
+.has-tab-ind > .tab-ind {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: 0 1px 3px rgba(27, 43, 72, 0.1);
+  opacity: 0;
+  transition:
+    transform 0.26s var(--ease),
+    width 0.26s var(--ease),
+    height 0.26s var(--ease),
+    opacity 0.18s var(--ease);
+}
+.has-tab-ind > button {
+  position: relative;
+  z-index: 1;
+}
+.has-tab-ind.is-segmented {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  flex: none;
+  gap: 0.2rem;
+  padding: 0.22rem;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface2);
+  max-width: 100%;
+}
+.has-tab-ind.is-segmented > button {
+  border-color: transparent;
+  background: transparent;
+  white-space: nowrap;
+}
+.has-tab-ind.is-segmented > button:hover {
+  color: var(--ink);
+}
+.has-tab-ind.is-segmented > button[aria-pressed='true'],
+.has-tab-ind.is-segmented > button[aria-selected='true'] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+}
+.has-tab-ind.is-underline > .tab-ind {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0;
+  box-shadow: none;
+}
+.has-tab-ind.is-underline > button[aria-pressed='true'],
+.has-tab-ind.is-underline > button[aria-selected='true'] {
+  border-bottom-color: transparent;
+}
+
+/* Dropdown mobile untuk grup tab: tampil rapi satu baris di layar sempit */
+.tab-dd {
+  display: none;
+  position: relative;
+}
+.tab-dd.is-full {
+  width: 100%;
+  margin: 0.75rem 0 0.2rem;
+}
+.tab-dd.is-code {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.tab-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.12s var(--ease),
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+}
+.tab-dd.is-full .tab-dd-btn,
+.tab-dd.is-code .tab-dd-btn {
+  width: 100%;
+}
+.tab-dd-btn:hover,
+.tab-dd.open .tab-dd-btn {
+  border-color: var(--accent);
+}
+.tab-dd-btn:active {
+  transform: scale(0.98);
+}
+.tab-dd-lbl {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+.tab-dd-val {
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tab-dd-ic {
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.22s var(--ease);
+}
+.tab-dd.open .tab-dd-ic {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+.tab-dd-menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 35;
+  min-width: 100%;
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  display: grid;
+  gap: 0.15rem;
+}
+.tab-dd.is-right .tab-dd-menu {
+  left: auto;
+  right: 0;
+  min-width: 10.5rem;
+}
+.tab-dd.is-code .tab-dd-menu {
+  left: 0.75rem;
+  right: 0.75rem;
+  min-width: 0;
+  top: calc(100% - 0.15rem);
+}
+.tab-dd-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+}
+.tab-dd-menu button:hover,
+.tab-dd-menu button:focus-visible {
+  background: var(--surface2);
+}
+.tab-dd-menu button.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.tab-dd-ck {
+  flex: none;
+  opacity: 0;
+  color: var(--accent);
+}
+.tab-dd-menu button.on .tab-dd-ck {
+  opacity: 1;
+}
+@media (max-width: 42rem) {
+  .has-tab-ind {
+    display: none !important;
+  }
+  .tab-dd {
+    display: block;
+  }
+}
+
+/* #13 Animated undo toast (global, kanan bawah) */
+.undo-toast {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 0.55rem 0.65rem 0.55rem 0.95rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  transform: translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    transform 0.24s var(--ease),
+    opacity 0.24s var(--ease),
+    visibility 0.24s;
+}
+.undo-toast.show {
+  transform: none;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+.undo-toast button {
+  flex: none;
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--bg) 28%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 14%, transparent);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.undo-toast button:hover {
+  background: color-mix(in srgb, var(--bg) 24%, transparent);
+}
+.undo-toast button:active {
+  transform: scale(0.96);
+}

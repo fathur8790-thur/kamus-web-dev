@@ -27,19 +27,31 @@
     <div class="jl-body" aria-live="polite"></div>`;
   const tabs = root.querySelector('.jl-tabs');
   const body = root.querySelector('.jl-body');
+  tabs.innerHTML = html`${LEVELS.map(
+    l =>
+      html`<button type="button" data-k="${l.k}" aria-pressed="${l.k === level}">
+        ${l.n} <small></small>
+      </button>`
+  )}`;
+  const tabBtns = [...tabs.querySelectorAll('button[data-k]')];
+  const tabInd =
+    typeof bindTabIndicator === 'function'
+      ? bindTabIndicator(tabs, { label: 'Tingkat', full: true })
+      : { sync() {} };
 
-  function draw() {
+  function draw(instant) {
     const known = readKnown();
     const count = l => {
       const all = l.steps.flatMap(s => s.terms);
       return [all.filter(t => known.has(t)).length, all.length];
     };
-    tabs.innerHTML = html`${LEVELS.map(l => {
+    LEVELS.forEach((l, i) => {
       const [a, b] = count(l);
-      return html`<button type="button" data-k="${l.k}" aria-pressed="${l.k === level}">
-        ${l.n} <small>${a}/${b}</small>
-      </button>`;
-    })}`;
+      const btn = tabBtns[i];
+      btn.setAttribute('aria-pressed', String(l.k === level));
+      btn.querySelector('small').textContent = `${a}/${b}`;
+    });
+    tabInd.sync(instant);
     const l = LEVELS.find(x => x.k === level);
     const [a, b] = count(l);
     body.innerHTML = html`<p class="jl-s">${l.s}</p>
@@ -76,18 +88,30 @@
       </ol>`;
   }
 
-  tabs.addEventListener('click', e => {
-    const b = e.target.closest('button[data-k]');
-    if (!b) return;
-    level = b.dataset.k;
+  function pickLevel(next, focus) {
+    if (next === level) return;
+    level = next;
     try {
       localStorage.setItem(TAB, level);
     } catch {
       /* abaikan */
     }
-    draw();
-    tabs.querySelector(`[data-k="${level}"]`).focus();
+    draw(false);
+    if (focus) tabs.querySelector(`[data-k="${level}"]`).focus();
+  }
+  tabs.addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    pickLevel(b.dataset.k, true);
   });
-  document.addEventListener('kamus-progress', draw);
-  draw();
+  tabs.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = LEVELS.findIndex(l => l.k === level);
+    if (i < 0) return;
+    e.preventDefault();
+    const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + LEVELS.length) % LEVELS.length;
+    pickLevel(LEVELS[next].k, true);
+  });
+  document.addEventListener('kamus-progress', () => draw(true));
+  draw(true);
 })();

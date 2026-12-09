@@ -63,10 +63,10 @@
     score = 0;
     wrong = [];
     title.textContent = 'Kuis: ' + cat.n;
-    ask();
+    ask(false);
   }
 
-  function ask() {
+  function ask(animate) {
     const x = qs[idx];
     body.innerHTML = html` <p class="kuis-n">Soal ${idx + 1} dari ${qs.length}</p>
       <p class="kuis-q">Istilah apakah ini?</p>
@@ -78,6 +78,7 @@
       </div>
       <p class="kuis-fb" role="status"></p>
       <div class="kuis-act"></div>`;
+    if (animate && typeof slideEnter === 'function') slideEnter(body, 1, { dist: 18, ms: 220 });
     body.querySelector('.kuis-o').focus();
   }
 
@@ -111,7 +112,7 @@
 
   function result() {
     title.textContent = 'Hasil: ' + cat.n;
-    body.innerHTML = html` <p class="kuis-score"><b>${score}</b> dari ${qs.length} benar</p>
+    body.innerHTML = html` <p class="kuis-score"><b>0</b> dari ${qs.length} benar</p>
       ${
         wrong.length
           ? html`<p>Istilah yang perlu diulang:</p>
@@ -126,6 +127,10 @@
         <button type="button" class="reset-btn" id="kuis-again">Ulangi dengan soal baru</button>
         <button type="button" class="reset-btn" id="kuis-close">Tutup</button>
       </div>`;
+    const sc = body.querySelector('.kuis-score b');
+    if (typeof animateCount === 'function') animateCount(sc, score, { ms: 420, minDiff: 1 });
+    else sc.textContent = String(score);
+    if (typeof slideEnter === 'function') slideEnter(body, 1, { dist: 18, ms: 220 });
     body.querySelector('#kuis-again').focus();
   }
 
@@ -134,7 +139,7 @@
     if (o && !o.disabled) return answer(o);
     if (e.target.closest('#kuis-next')) {
       idx++;
-      return idx < qs.length ? ask() : result();
+      return idx < qs.length ? ask(true) : result();
     }
     if (e.target.closest('#kuis-again')) return start(cat.k);
     if (e.target.closest('#kuis-close')) return dlg.close();

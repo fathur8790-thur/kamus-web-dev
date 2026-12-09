@@ -86,7 +86,7 @@
                     aria-label="Tandai ${t.t} sudah dipahami"
                     title="Sudah paham"
                   >
-                    ✓
+                    <span class="know-ck" aria-hidden="true">✓</span>
                   </button>
                   <p>${hl(t.d, q)}</p>
                   ${t.a ? html`<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${
@@ -123,9 +123,52 @@
     $('#list').innerHTML = html`${sections}`;
     $('#empty').hidden = shown > 0;
     $('#result-count').textContent = `${shown} istilah ditampilkan`;
-    $('#kn').textContent = known.size;
+    syncCount();
+  }
+  let countInit = false;
+  function syncCount() {
+    const kn = $('#kn');
+    if (!countInit || typeof animateCount !== 'function') {
+      kn.dataset.countVal = String(known.size);
+      kn.textContent = String(known.size);
+      countInit = true;
+    } else {
+      animateCount(kn, known.size);
+    }
     $('#tot').textContent = TERMS.length;
     $('#mt').style.width = (known.size / TERMS.length) * 100 + '%';
+  }
+
+  // #13 Animated undo toast (interruptible)
+  let undoEl = null;
+  let undoAction = null;
+  let undoTimer = null;
+  function hideUndoToast() {
+    if (!undoEl) return;
+    undoEl.classList.remove('show');
+    undoAction = null;
+    clearTimeout(undoTimer);
+  }
+  function showUndoToast(msg, onUndo) {
+    if (!undoEl) {
+      undoEl = document.createElement('div');
+      undoEl.className = 'undo-toast';
+      undoEl.setAttribute('role', 'status');
+      undoEl.setAttribute('aria-live', 'polite');
+      undoEl.innerHTML = html`<span class="undo-msg"></span
+        ><button type="button" class="undo-btn">Urungkan</button>`;
+      document.body.appendChild(undoEl);
+      undoEl.querySelector('.undo-btn').addEventListener('click', () => {
+        const fn = undoAction;
+        hideUndoToast();
+        if (fn) fn();
+      });
+    }
+    undoEl.querySelector('.undo-msg').textContent = msg;
+    undoAction = onUndo;
+    undoEl.classList.add('show');
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndoToast, 6000);
   }
   fEl.addEventListener('change', e => {
     if (e.target.id === 'only') {
@@ -136,17 +179,50 @@
   $('#list').addEventListener('click', e => {
     const b = e.target.closest('.know');
     if (!b) return;
-    const t = TERMS[b.closest('.card').dataset.i].t;
-    known.has(t) ? known.delete(t) : known.add(t);
+    const card = b.closest('.card');
+    const idx = Number(card.dataset.i);
+    const t = TERMS[idx].t;
+    const added = !known.has(t);
+    added ? known.add(t) : known.delete(t);
     ls.s('kamus:known', JSON.stringify([...known]));
     document.dispatchEvent(new Event('kamus-progress'));
-    if (onlyNew) render();
-    else {
-      const card = b.closest('.card');
+    if (onlyNew && added) {
+      card.classList.add('known');
+      b.setAttribute('aria-pressed', 'true');
+      b.disabled = true;
+      syncCount();
+      const finish = () => {
+        if (onlyNew) render();
+      };
+      if (typeof prefersReducedMotion === 'function' && !prefersReducedMotion() && card.animate) {
+        card.animate(
+          [
+            { opacity: 1, transform: 'none' },
+            { opacity: 0, transform: 'translateX(18px) scale(0.97)' },
+          ],
+          { duration: 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' }
+        ).onfinish = finish;
+      } else {
+        finish();
+      }
+      showUndoToast(`“${t}” ditandai paham`, () => {
+        known.delete(t);
+        ls.s('kamus:known', JSON.stringify([...known]));
+        document.dispatchEvent(new Event('kamus-progress'));
+        render();
+        const restored = $('#t-' + idx);
+        if (restored) {
+          restored.classList.remove('flash');
+          void restored.offsetWidth;
+          restored.classList.add('flash');
+        }
+      });
+    } else if (onlyNew) {
+      render();
+    } else {
       card.classList.toggle('known', known.has(t));
       b.setAttribute('aria-pressed', known.has(t));
-      $('#kn').textContent = known.size;
-      $('#mt').style.width = (known.size / TERMS.length) * 100 + '%';
+      syncCount();
     }
   });
   // pencarian: hasil tampil di halaman Kamus (semua kategori); nav.js yang berpindah halaman
@@ -206,15 +282,27 @@
       const copy = document.createElement('button');
       copy.type = 'button';
       copy.className = 'ex-copy';
-      copy.textContent = 'Salin';
+      copy.innerHTML = html`<span class="ex-copy-ic" aria-hidden="true"
+          >${raw(
+            '<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+          )}</span
+        ><span class="ex-copy-lbl">Salin</span>`;
+      let copyTimer = null;
+      const lbl = copy.querySelector('.ex-copy-lbl');
       copy.addEventListener('click', async () => {
+        clearTimeout(copyTimer);
         try {
           await navigator.clipboard.writeText(ex.code);
-          copy.textContent = 'Tersalin';
+          copy.classList.add('copied');
+          lbl.textContent = 'Tersalin';
         } catch {
-          copy.textContent = 'Gagal menyalin';
+          copy.classList.remove('copied');
+          lbl.textContent = 'Gagal menyalin';
         }
-        setTimeout(() => (copy.textContent = 'Salin'), 1500);
+        copyTimer = setTimeout(() => {
+          copy.classList.remove('copied');
+          lbl.textContent = 'Salin';
+        }, 1600);
       });
       bar.append(lang, copy);
       body.append(bar, pre);
@@ -371,11 +459,19 @@
   $('#reset-progress').addEventListener('click', () => {
     if (!known.size) return;
     if (confirm('Hapus semua tanda istilah yang sudah dipahami?')) {
+      const backup = [...known];
       known.clear();
       ls.s('kamus:known', '[]');
       document.dispatchEvent(new Event('kamus-progress'));
       render();
       say('Progres direset.');
+      showUndoToast(`${backup.length} tanda paham dihapus`, () => {
+        backup.forEach(x => known.add(x));
+        ls.s('kamus:known', JSON.stringify([...known]));
+        document.dispatchEvent(new Event('kamus-progress'));
+        render();
+        say(`Progres dikembalikan: ${known.size} istilah dipahami.`);
+      });
     }
   });
 })();

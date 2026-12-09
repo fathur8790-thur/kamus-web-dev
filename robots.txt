@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fathur8790-thur.github.io/kamus-web-dev/sitemap.xml
