@@ -67,6 +67,14 @@ if (underscored.length && !existsSync('.nojekyll')) {
   errors.push(`.nojekyll tidak ada padahal ada berkas berawalan "_": ${underscored.join(', ')}`);
 }
 
+// 4b. Berkas SEO, 404, favicon, dan Open Graph
+for (const f of ['404.html', 'robots.txt', 'sitemap.xml', 'favicon.ico', 'og-image.png']) {
+  if (!existsSync(f)) errors.push(`Berkas situs penting tidak ada: ${f}`);
+}
+for (const prop of ['og:title', 'og:description', 'og:image', 'twitter:card']) {
+  if (!html.includes(`"${prop}"`)) errors.push(`index.html belum memiliki meta ${prop}`);
+}
+
 // 5. Sintaks semua berkas JS
 for (const f of ['sw.js', ...walk('js'), ...(existsSync('scripts') ? walk('scripts') : [])].filter(
   f => /\.(m?js)$/.test(f)

@@ -30,6 +30,18 @@
   const inspector = $('#pg-inspector'),
     codeOut = $('#pg-code-content'),
     status = $('#pg-status');
+  const modesInd =
+    typeof bindTabIndicator === 'function'
+      ? bindTabIndicator($('.pg-modes'), { label: 'Mode', full: true })
+      : { sync() {} };
+  const devicesInd =
+    typeof bindTabIndicator === 'function'
+      ? bindTabIndicator($('.pg-devices'), { ariaLabel: 'tampilan perangkat', align: 'right' })
+      : { sync() {} };
+  const codeInd =
+    typeof bindTabIndicator === 'function'
+      ? bindTabIndicator($('.pg-code-tabs'), { underline: true, label: 'Kode' })
+      : { sync() {} };
   const store = $('#store'),
     layer = $('#pg-layer'),
     home = $('#store-home'),
@@ -176,6 +188,7 @@
     $$('[data-code]').forEach(b =>
       b.setAttribute('aria-pressed', String(b.dataset.code === codeTab))
     );
+    codeInd.sync();
   }
   function clearSelection() {
     selected = null;
@@ -306,10 +319,18 @@
     sortMenu.hidden = !open;
     sortBtn.setAttribute('aria-expanded', String(open));
   }
-  function applySort(k) {
+  const flipAnims = new WeakMap();
+  function applySort(k, animate = true) {
     sortKey = k;
     const wrap = $('.store-products');
-    [...wrap.children]
+    const cards = [...wrap.children];
+    const canAnim =
+      animate &&
+      typeof prefersReducedMotion === 'function' &&
+      !prefersReducedMotion() &&
+      wrap.offsetParent !== null;
+    const first = canAnim ? new Map(cards.map(c => [c, c.getBoundingClientRect()])) : null;
+    cards
       .sort((a, b) =>
         k === 'asc'
           ? a.dataset.price - b.dataset.price
@@ -318,6 +339,25 @@
             : a.dataset.i - b.dataset.i
       )
       .forEach(c => wrap.appendChild(c));
+    if (first) {
+      cards.forEach(c => {
+        if (c.hidden || typeof c.animate !== 'function') return;
+        const prev = first.get(c);
+        const next = c.getBoundingClientRect();
+        const dx = prev.left - next.left;
+        const dy = prev.top - next.top;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+        const old = flipAnims.get(c);
+        if (old) old.cancel();
+        flipAnims.set(
+          c,
+          c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], {
+            duration: 320,
+            easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+          })
+        );
+      });
+    }
     sortBtn.textContent = `Sort: ${SORTS[k]} ▾`;
     $$('[data-sort]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sort === k)));
     status.textContent = `Urutan: ${SORTS[k]}. Data tidak berubah, hanya urutan tampilan.`;
@@ -453,6 +493,7 @@
     $('#pg-browser').classList.toggle('mobile', m);
     $('#device-desktop').setAttribute('aria-pressed', String(!m));
     $('#device-mobile').setAttribute('aria-pressed', String(m));
+    devicesInd.sync();
     closeAll();
     status.textContent = m
       ? 'Tampilan mobile (390px): menu berubah menjadi hamburger yang membuka drawer.'
@@ -461,8 +502,16 @@
   $('#device-desktop').addEventListener('click', () => setDevice(false));
   $('#device-mobile').addEventListener('click', () => setDevice(true));
 
-  // ---------- toast (inside preview)
-  function showToast(message) {
+  // ---------- toast (inside preview, interruptible + optional undo)
+  let toastUndo = null;
+  function hideToast() {
+    const t = $('#pg-toast', layer);
+    if (!t) return;
+    t.classList.remove('show');
+    toastUndo = null;
+    clearTimeout(showToast.timer);
+  }
+  function showToast(message, opt = {}) {
     let t = $('#pg-toast', layer);
     if (!t) {
       t = document.createElement('div');
@@ -470,12 +519,22 @@
       t.className = 'pg-toast';
       t.setAttribute('role', 'status');
       t.setAttribute('aria-live', 'polite');
+      t.innerHTML = html`<span class="pg-toast-msg"></span
+        ><button type="button" class="pg-toast-undo" hidden>Urungkan</button>`;
       layer.appendChild(t);
+      t.querySelector('.pg-toast-undo').addEventListener('click', () => {
+        const fn = toastUndo;
+        hideToast();
+        if (fn) fn();
+      });
     }
-    t.textContent = message;
-    t.hidden = false;
+    t.querySelector('.pg-toast-msg').textContent = message;
+    const uBtn = t.querySelector('.pg-toast-undo');
+    toastUndo = typeof opt.onUndo === 'function' ? opt.onUndo : null;
+    uBtn.hidden = !toastUndo;
+    t.classList.add('show');
     clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => (t.hidden = true), 2300);
+    showToast.timer = setTimeout(hideToast, toastUndo ? 5500 : 2300);
   }
 
   // ---------- modal (cart, inside preview)
@@ -539,9 +598,20 @@
       });
       $('#pg-modal-close', back).addEventListener('click', closeModal);
       $('#pg-modal-clear', back).addEventListener('click', () => {
+        if (!cart.size) return;
+        const backup = new Map(cart);
         cart.clear();
         syncCart();
         renderModal();
+        closeModal(true);
+        showToast('Bag dikosongkan', {
+          onUndo() {
+            backup.forEach((q, n) => cart.set(n, q));
+            syncCart();
+            if (back && !back.hidden) renderModal();
+            status.textContent = `Isi bag dikembalikan (${qty()} item).`;
+          },
+        });
       });
     }
     lastFocus = document.activeElement;
@@ -632,13 +702,15 @@
   });
 
   // ---------- modes
-  function setMode(next) {
+  function setMode(next, instant) {
     mode = next;
     ['explore', 'inspect', 'practice'].forEach(m =>
       $('#mode-' + m).setAttribute('aria-pressed', String(m === mode))
     );
+    modesInd.sync(instant);
     $('#pg-practice').hidden = mode !== 'practice';
     $('#pg-code').hidden = mode === 'explore';
+    if (mode !== 'explore') requestAnimationFrame(() => codeInd.sync(true));
     if (mode === 'practice') {
       startPractice();
     } else if (!selected) select('navbar');
@@ -739,6 +811,7 @@
   });
 
   // ---------- init
-  applySort('featured');
-  setMode('explore');
+  applySort('featured', false);
+  setMode('explore', true);
+  devicesInd.sync(true);
 })();

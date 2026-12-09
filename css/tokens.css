@@ -39,6 +39,7 @@
   --display: 'Newsreader', Georgia, 'Times New Roman', serif;
   --body: 'Figtree', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {

@@ -2,9 +2,14 @@
 .playground-intro {
   padding: 1.8rem 0 1rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   align-items: end;
+}
+.playground-intro > div:first-child {
+  flex: 1 1 24rem;
+  min-width: 0;
 }
 .playground-intro p {
   margin: 0.4rem 0 0;

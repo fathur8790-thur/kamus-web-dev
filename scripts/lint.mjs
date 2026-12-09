@@ -7,7 +7,7 @@ const problems = [];
 const walk = dir =>
   readdirSync(dir).flatMap(n => {
     if (n === 'node_modules' || n.startsWith('.')) return [];
-    const p = join(dir, n);
+    const p = join(dir, n).replace(/\\/g, '/');
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 const files = walk('.');

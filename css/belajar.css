@@ -135,6 +135,7 @@
 }
 .kuis-in {
   padding: 1rem 1.1rem 1.2rem;
+  overflow-x: hidden;
 }
 .kuis-top {
   display: flex;
@@ -213,6 +214,7 @@
 }
 .kuis-score b {
   font: 500 2rem var(--display);
+  font-variant-numeric: tabular-nums;
 }
 .kuis-act {
   margin-top: 0.6rem;

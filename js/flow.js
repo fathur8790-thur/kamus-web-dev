@@ -206,8 +206,10 @@
   let cur = 0;
   let timer = null;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const detailEl = root.querySelector('.fl-detail');
 
-  function show(i) {
+  function show(i, animate = true) {
+    const prev = cur;
     cur = Math.max(0, Math.min(STEPS.length - 1, i));
     const n = cur + 1;
     const s = STEPS[cur];
@@ -232,6 +234,9 @@
     )}`;
     $('fl-prev').disabled = cur === 0;
     $('fl-next').disabled = cur === STEPS.length - 1;
+    if (animate && cur !== prev && typeof slideEnter === 'function') {
+      slideEnter(detailEl, cur > prev ? 1 : -1, { dist: 16, ms: 220 });
+    }
   }
 
   function stop() {
@@ -279,5 +284,5 @@
   if (reduce) playBtn.hidden = true;
   playBtn.addEventListener('click', () => (timer ? stop() : play()));
 
-  show(0);
+  show(0, false);
 })();

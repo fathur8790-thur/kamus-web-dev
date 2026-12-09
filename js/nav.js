@@ -172,6 +172,7 @@ const KamusNav = (() => {
     app.classList.add('drawer');
     backdrop.hidden = false;
     opener.setAttribute('aria-expanded', 'true');
+    opener.setAttribute('aria-label', 'Tutup menu');
     const first = side.querySelector('a, button');
     first && first.focus();
   }
@@ -180,6 +181,7 @@ const KamusNav = (() => {
     app.classList.remove('drawer');
     backdrop.hidden = true;
     opener.setAttribute('aria-expanded', 'false');
+    opener.setAttribute('aria-label', 'Buka menu');
     if (restore) opener.focus();
   }
   opener.addEventListener('click', () =>
@@ -286,6 +288,7 @@ const KamusNav = (() => {
   });
 
   // ---------- progres di dasar sidebar
+  let sideProgInit = false;
   function prog() {
     let n = 0;
     try {
@@ -294,7 +297,15 @@ const KamusNav = (() => {
       /* abaikan */
     }
     const kn = $('#side-kn');
-    if (kn) kn.textContent = n;
+    if (kn) {
+      if (!sideProgInit || typeof animateCount !== 'function') {
+        kn.dataset.countVal = String(n);
+        kn.textContent = String(n);
+      } else {
+        animateCount(kn, n);
+      }
+      sideProgInit = true;
+    }
     const mt = $('#side-mt');
     if (mt) mt.style.width = (n / TERMS.length) * 100 + '%';
   }

@@ -1,6 +1,7 @@
 /* Alur GitHub (js/flow.js) */
 .flow {
   margin-top: 1.4rem;
+  overflow-x: hidden;
 }
 .fl-steps {
   list-style: none;

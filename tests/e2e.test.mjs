@@ -231,3 +231,56 @@ test('reduced-motion mematikan animasi', async () => {
   assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
   await page.context().close();
 });
+
+test('animated undo mengembalikan istilah saat filter sembunyikan aktif', async () => {
+  const page = await open(browser, { hash: '#/kamus/css' });
+  await page.check('#only');
+  const before = await page.locator('.card').count();
+  await page.locator('.know').first().click();
+  await page.waitForSelector('.undo-toast.show');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('.card').count(), before - 1);
+  await page.click('.undo-toast .undo-btn');
+  await page.waitForTimeout(200);
+  assert.equal(await page.locator('.card').count(), before);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('tab indicator di Jalur belajar dan Playground serta sort FLIP berjalan tanpa error', async () => {
+  const page = await open(browser, { hash: '#/belajar/jalur' });
+  await page.locator('.jl-tabs button').nth(1).click();
+  assert.equal(
+    await page.evaluate(
+      () => parseFloat(document.querySelector('.jl-tabs .tab-ind').style.width) > 0
+    ),
+    true
+  );
+  await page.goto(page.url().split('#')[0] + '#/playground');
+  await page.waitForTimeout(300);
+  await page.click('#mode-inspect');
+  assert.equal(
+    await page.evaluate(
+      () => parseFloat(document.querySelector('.pg-modes .tab-ind').style.width) > 0
+    ),
+    true
+  );
+  await page.click('#sort-btn');
+  await page.locator('[data-sort="asc"]').click();
+  await page.waitForTimeout(350);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test('HP: tab indicator berubah jadi dropdown yang rapi dan berfungsi', async () => {
+  const page = await open(browser, { width: 390, height: 800, hash: '#/playground' });
+  assert.equal(await page.locator('.pg-modes').isVisible(), false);
+  const ddBtn = page.locator('.playground-intro .tab-dd-btn');
+  assert.equal(await ddBtn.isVisible(), true);
+  await ddBtn.click();
+  await page.locator('.playground-intro .tab-dd-menu button', { hasText: 'Inspect' }).click();
+  assert.equal(await page.locator('#pg-code').isVisible(), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

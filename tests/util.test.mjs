@@ -5,7 +5,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../js/util.js', import.meta.url), 'utf8');
-const { html, raw, esc } = vm.runInNewContext(`${src}; ({ html, raw, esc })`);
+const { html, raw, esc, prefersReducedMotion, animateCount, slideEnter } = vm.runInNewContext(
+  `${src}; ({ html, raw, esc, prefersReducedMotion, animateCount, slideEnter })`
+);
 const str = x => String(x);
 
 test('esc meng-escape lima karakter berbahaya', () => {
@@ -42,4 +44,13 @@ test('null dan undefined kosong; angka dan boolean menjadi teks', () => {
 
 test('string biasa di dalam array ikut di-escape', () => {
   assert.equal(str(html`${['<', '&']}`), '&lt;&amp;');
+});
+
+test('prefersReducedMotion aman tanpa matchMedia dan animateCount langsung set nilai', () => {
+  assert.equal(prefersReducedMotion(), false);
+  const el = { dataset: {}, textContent: '0' };
+  animateCount(el, 42);
+  assert.equal(el.textContent, '42');
+  assert.equal(el.dataset.countVal, '42');
+  assert.doesNotThrow(() => slideEnter(el, 1));
 });
