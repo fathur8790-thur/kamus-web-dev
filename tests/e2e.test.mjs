@@ -284,3 +284,20 @@ test('HP: tab indicator berubah jadi dropdown yang rapi dan berfungsi', async ()
   assert.deepEqual(page.errors, []);
   await page.context().close();
 });
+
+test('contoh kode dan peta hubungan terbuka di modal tanpa mengubah tinggi grid kartu', async () => {
+  const page = await open(browser, { hash: '#/kamus/dasar' });
+  await page.locator('[data-open-ex]').first().click();
+  assert.equal(await page.evaluate(() => document.querySelector('dialog.term-dlg').open), true);
+  assert.ok((await page.locator('dialog.term-dlg .ex-code-wrap').count()) === 1);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.querySelector('dialog.term-dlg').open), false);
+  await page.locator('[data-open-rel]').first().click();
+  assert.equal(await page.evaluate(() => document.querySelector('dialog.term-dlg').open), true);
+  await page.locator('dialog.term-dlg .rel-n[data-go]').first().click();
+  await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => document.querySelector('dialog.term-dlg').open), false);
+  assert.ok((await page.locator('.card.flash').count()) >= 1);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});

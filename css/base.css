@@ -98,6 +98,7 @@ main:focus {
 /* #01 Button press: umpan balik taktil ringan untuk tombol interaktif */
 .btn-primary,
 .btn-secondary,
+.card-act,
 .page-tab,
 .reset-btn,
 .cat-quiz,
@@ -122,6 +123,7 @@ main:focus {
 }
 .btn-primary:active:not(:disabled),
 .btn-secondary:active:not(:disabled),
+.card-act:active:not(:disabled),
 .page-tab:active:not(:disabled),
 .reset-btn:active:not(:disabled),
 .cat-quiz:active:not(:disabled),

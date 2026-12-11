@@ -122,53 +122,53 @@ const KamusRel = (() => {
   return { of, similar: (i, j) => similar.has(i + ':' + j) };
 })();
 
-// Peta radial di dalam kartu, dibuat saat dibuka pertama kali
-document.addEventListener(
-  'toggle',
-  e => {
-    const d = e.target;
-    if (!d.matches || !d.matches('details.rel') || !d.open) return;
-    const box = d.querySelector('.ex-body');
-    if (box.dataset.ready) return;
-    box.dataset.ready = '1';
-    const i = +d.dataset.rel;
-    const ns = KamusRel.of(i);
-    const n = ns.length;
-    const pos = k => {
-      const ang = -Math.PI / 2 + (k * 2 * Math.PI) / n;
-      return { x: 50 + 36 * Math.cos(ang), y: 50 + 36 * Math.sin(ang) };
-    };
-    const lines = ns.map((_, k) => {
-      const p = pos(k);
-      return html`<line${KamusRel.similar(i, ns[k]) ? raw(' class="sim"') : ''}
-        x1="50"
-        y1="50"
-        x2="${p.x.toFixed(1)}"
-        y2="${p.y.toFixed(1)}"
-      />`;
-    });
-    const nodes = ns.map((j, k) => {
-      const p = pos(k);
-      const t = TERMS[j];
-      return html`<button
-        type="button"
-        class="rel-n"
-        style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;--c:var(--c-${t.c})"
-        data-go="${t.t}"
-        title="${t.t}"
-      >
-        ${t.t}
-      </button>`;
-    });
-    box.innerHTML = html`<div class="rel-map">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          ${lines}</svg
-        ><span class="rel-c">${TERMS[i].t}</span>${nodes}
-      </div>
-      <p class="ex-note">
-        Garis lurus: istilah saling menyebut di definisinya. Garis putus-putus: topiknya mirip. Klik
-        istilah untuk membukanya.
-      </p>`;
-  },
-  true
-);
+// Peta radial dibuka di dalam dialog modal agar luas dan grid kartu tetap ringkas
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-open-rel]');
+  if (!btn || !window.KamusModal) return;
+  const i = +btn.dataset.openRel;
+  const ns = KamusRel.of(i);
+  const n = ns.length;
+  const pos = k => {
+    const ang = -Math.PI / 2 + (k * 2 * Math.PI) / n;
+    return { x: 50 + 36 * Math.cos(ang), y: 50 + 36 * Math.sin(ang) };
+  };
+  const lines = ns.map((_, k) => {
+    const p = pos(k);
+    return html`<line${KamusRel.similar(i, ns[k]) ? raw(' class="sim"') : ''}
+      x1="50"
+      y1="50"
+      x2="${p.x.toFixed(1)}"
+      y2="${p.y.toFixed(1)}"
+    />`;
+  });
+  const nodes = ns.map((j, k) => {
+    const p = pos(k);
+    const t = TERMS[j];
+    return html`<button
+      type="button"
+      class="rel-n"
+      style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;--c:var(--c-${t.c})"
+      data-go="${t.t}"
+      title="${t.t}"
+    >
+      ${t.t}
+    </button>`;
+  });
+  window.KamusModal.open(
+    TERMS[i],
+    `Peta hubungan (${n})`,
+    box => {
+      box.innerHTML = html`<div class="rel-map">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            ${lines}</svg
+          ><span class="rel-c">${TERMS[i].t}</span>${nodes}
+        </div>
+        <p class="ex-note">
+          Garis lurus: istilah saling menyebut di definisinya. Garis putus-putus: topiknya mirip.
+          Klik istilah untuk membukanya.
+        </p>`;
+    },
+    btn
+  );
+});

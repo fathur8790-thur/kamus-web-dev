@@ -104,19 +104,27 @@
                     ? html`<div class="card-foot">
                       ${
                         hasEx
-                          ? html`<details class="ex" data-ex="${i}">
-                            <summary>
-                              ${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}
-                            </summary>
-                            <div class="ex-body"></div>
-                          </details>`
+                          ? html`<button
+                            type="button"
+                            class="card-act"
+                            data-open-ex="${i}"
+                            aria-haspopup="dialog"
+                          >
+                            <span>${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}</span
+                            ><span class="card-act-ic" aria-hidden="true">↗</span>
+                          </button>`
                           : ''
                       }${
                         rc >= 2
-                          ? html`<details class="ex rel" data-rel="${i}">
-                            <summary>Peta hubungan (${rc})</summary>
-                            <div class="ex-body"></div>
-                          </details>`
+                          ? html`<button
+                            type="button"
+                            class="card-act"
+                            data-open-rel="${i}"
+                            aria-haspopup="dialog"
+                          >
+                            <span>Peta hubungan (${rc})</span
+                            ><span class="card-act-ic" aria-hidden="true">↗</span>
+                          </button>`
                           : ''
                       }${
                         hasPg
@@ -275,83 +283,136 @@
       go(e.target.dataset.go);
     }
   });
-  // contoh kode: isi dibuat saat <details> dibuka pertama kali (hemat DOM untuk ratusan kartu)
+  // dialog bersama untuk Contoh kode + demo dan Peta hubungan (grid kartu tetap ringkas & simetris)
+  const termDlg = document.createElement('dialog');
+  termDlg.className = 'term-dlg';
+  termDlg.setAttribute('aria-labelledby', 'term-dlg-title');
+  termDlg.innerHTML = html`<div class="term-dlg-in">
+    <div class="term-dlg-top">
+      <div>
+        <span class="term-dlg-sub" id="term-dlg-sub"></span>
+        <h2 id="term-dlg-title"></h2>
+      </div>
+      <button type="button" class="kuis-x" aria-label="Tutup dialog">✕</button>
+    </div>
+    <div class="term-dlg-body"></div>
+  </div>`;
+  document.body.appendChild(termDlg);
+  const dlgTitle = termDlg.querySelector('#term-dlg-title');
+  const dlgSub = termDlg.querySelector('#term-dlg-sub');
+  const dlgBody = termDlg.querySelector('.term-dlg-body');
+  let dlgOpener = null;
+  let dlgRestore = true;
+  termDlg.querySelector('.kuis-x').addEventListener('click', () => termDlg.close());
+  termDlg.addEventListener('click', e => {
+    if (e.target === termDlg) termDlg.close();
+  });
+  termDlg.addEventListener('close', () => {
+    dlgBody.innerHTML = '';
+    if (dlgRestore && dlgOpener && dlgOpener.isConnected) dlgOpener.focus();
+    dlgOpener = null;
+    dlgRestore = true;
+  });
+  window.KamusModal = {
+    open(term, sub, fill, opener) {
+      dlgOpener = opener || document.activeElement;
+      dlgRestore = true;
+      termDlg.style.setProperty('--c', `var(--c-${term.c})`);
+      dlgSub.textContent = sub;
+      dlgTitle.textContent = term.t;
+      dlgBody.innerHTML = '';
+      fill(dlgBody);
+      if (!termDlg.open) termDlg.showModal();
+      const first =
+        dlgBody.querySelector('button, pre[tabindex]') || termDlg.querySelector('.kuis-x');
+      if (first) first.focus();
+    },
+    closeQuiet() {
+      if (!termDlg.open) return;
+      dlgRestore = false;
+      termDlg.close();
+    },
+  };
+
+  // contoh kode + demo di dalam dialog modal
   const BASE =
     '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<style>body{font:14px/1.5 system-ui,sans-serif;margin:12px;color:#222;background:#fff}code{background:#f1f5f9;padding:0 4px;border-radius:4px}</style>';
-  document.addEventListener(
-    'toggle',
-    e => {
-      const d = e.target;
-      if (!d.matches || !d.matches('details.ex:not(.rel)') || !d.open) return;
-      const body = d.querySelector('.ex-body');
-      if (body.dataset.ready) return;
-      body.dataset.ready = '1';
-      const t = TERMS[d.dataset.ex];
-      const ex = EXAMPLES[t.t];
-      const pre = document.createElement('pre');
-      pre.className = 'ex-code';
-      pre.tabIndex = 0;
-      pre.setAttribute('aria-label', 'Kode contoh ' + t.t);
-      const code = document.createElement('code');
-      code.textContent = ex.code;
-      pre.appendChild(code);
-      const bar = document.createElement('div');
-      bar.className = 'ex-bar';
-      const lang = document.createElement('span');
-      lang.textContent = ex.lang;
-      const copy = document.createElement('button');
-      copy.type = 'button';
-      copy.className = 'ex-copy';
-      copy.innerHTML = html`<span class="ex-copy-ic" aria-hidden="true"
-          >${raw(
-            '<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-          )}</span
-        ><span class="ex-copy-lbl">Salin</span>`;
-      let copyTimer = null;
-      const lbl = copy.querySelector('.ex-copy-lbl');
-      copy.addEventListener('click', async () => {
-        clearTimeout(copyTimer);
-        try {
-          await navigator.clipboard.writeText(ex.code);
-          copy.classList.add('copied');
-          lbl.textContent = 'Tersalin';
-        } catch {
-          copy.classList.remove('copied');
-          lbl.textContent = 'Gagal menyalin';
+  $('#list').addEventListener('click', e => {
+    const btn = e.target.closest('[data-open-ex]');
+    if (!btn) return;
+    const t = TERMS[btn.dataset.openEx];
+    const ex = EXAMPLES[t.t];
+    if (!ex) return;
+    window.KamusModal.open(
+      t,
+      ex.run ? 'Contoh kode + demo' : 'Contoh kode',
+      body => {
+        const pre = document.createElement('pre');
+        pre.className = 'ex-code';
+        pre.tabIndex = 0;
+        pre.setAttribute('aria-label', 'Kode contoh ' + t.t);
+        const code = document.createElement('code');
+        code.textContent = ex.code;
+        pre.appendChild(code);
+        const bar = document.createElement('div');
+        bar.className = 'ex-bar';
+        const lang = document.createElement('span');
+        lang.textContent = ex.lang;
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'ex-copy';
+        copy.innerHTML = html`<span class="ex-copy-ic" aria-hidden="true"
+            >${raw(
+              '<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+            )}</span
+          ><span class="ex-copy-lbl">Salin</span>`;
+        let copyTimer = null;
+        const lbl = copy.querySelector('.ex-copy-lbl');
+        copy.addEventListener('click', async () => {
+          clearTimeout(copyTimer);
+          try {
+            await navigator.clipboard.writeText(ex.code);
+            copy.classList.add('copied');
+            lbl.textContent = 'Tersalin';
+          } catch {
+            copy.classList.remove('copied');
+            lbl.textContent = 'Gagal menyalin';
+          }
+          copyTimer = setTimeout(() => {
+            copy.classList.remove('copied');
+            lbl.textContent = 'Salin';
+          }, 1600);
+        });
+        bar.append(lang, copy);
+        const wrap = document.createElement('div');
+        wrap.className = 'ex-code-wrap';
+        wrap.append(bar, pre);
+        body.append(wrap);
+        if (ex.run) {
+          const fr = document.createElement('iframe');
+          fr.className = 'ex-demo';
+          fr.title = 'Demo: ' + t.t;
+          fr.setAttribute('sandbox', 'allow-scripts');
+          fr.loading = 'lazy';
+          fr.style.height = Math.max(ex.h || 180, 180) + 'px';
+          fr.srcdoc = BASE + ex.code;
+          body.append(fr);
         }
-        copyTimer = setTimeout(() => {
-          copy.classList.remove('copied');
-          lbl.textContent = 'Salin';
-        }, 1600);
-      });
-      bar.append(lang, copy);
-      const wrap = document.createElement('div');
-      wrap.className = 'ex-code-wrap';
-      wrap.append(bar, pre);
-      body.append(wrap);
-      if (ex.run) {
-        const fr = document.createElement('iframe');
-        fr.className = 'ex-demo';
-        fr.title = 'Demo: ' + t.t;
-        fr.setAttribute('sandbox', 'allow-scripts');
-        fr.loading = 'lazy';
-        fr.style.height = (ex.h || 150) + 'px';
-        fr.srcdoc = BASE + ex.code;
-        body.append(fr);
-      }
-      if (ex.note) {
-        const n = document.createElement('p');
-        n.className = 'ex-note';
-        n.textContent = ex.note;
-        body.append(n);
-      }
-    },
-    true
-  );
+        if (ex.note) {
+          const n = document.createElement('p');
+          n.className = 'ex-note';
+          n.textContent = ex.note;
+          body.append(n);
+        }
+      },
+      btn
+    );
+  });
 
   // jump to term
   function go(name) {
+    if (window.KamusModal) window.KamusModal.closeQuiet();
     query = '';
     $('#q').value = '';
     onlyNew = false;
