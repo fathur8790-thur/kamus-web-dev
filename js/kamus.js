@@ -56,8 +56,13 @@
       shown += items.length;
       const kc = items.filter(({ t }) => known.has(t.t)).length;
       const relCount = i => (typeof KamusRel !== 'undefined' ? KamusRel.of(i).length : 0);
+      const singleCat = cat !== 'all' && !q;
       sections.push(
-        html`<section class="cat" id="cat-${c.k}" style="--c:var(--c-${c.k})">
+        html`<section
+          class="cat${singleCat ? ' single-cat' : ''}"
+          id="cat-${c.k}"
+          style="--c:var(--c-${c.k})"
+        >
           <div class="cat-h">
             <h2>${c.n}</h2>
             <span>${c.s}</span><small>${kc}/${items.length}</small
@@ -71,57 +76,71 @@
             </button>
           </div>
           <div class="grid">
-            ${items.map(
-              ({ t, i }) =>
-                html`<article
-                  class="card${known.has(t.t) ? ' known' : ''}"
-                  data-i="${i}"
-                  id="t-${i}"
+            ${items.map(({ t, i }) => {
+              const hasEx = typeof EXAMPLES !== 'undefined' && EXAMPLES[t.t];
+              const rc = relCount(i);
+              const hasPg = Boolean(PG_MAP[t.t]);
+              const hasFoot = Boolean(hasEx || rc >= 2 || hasPg);
+              return html`<article
+                class="card${known.has(t.t) ? ' known' : ''}"
+                data-i="${i}"
+                id="t-${i}"
+              >
+                <h3>${hl(t.t, q)}</h3>
+                <button
+                  type="button"
+                  class="know"
+                  aria-pressed="${known.has(t.t)}"
+                  aria-label="Tandai ${t.t} sudah dipahami"
+                  title="Sudah paham"
                 >
-                  <h3>${hl(t.t, q)}</h3>
-                  <button
-                    type="button"
-                    class="know"
-                    aria-pressed="${known.has(t.t)}"
-                    aria-label="Tandai ${t.t} sudah dipahami"
-                    title="Sudah paham"
-                  >
-                    <span class="know-ck" aria-hidden="true">✓</span>
-                  </button>
-                  <p>${hl(t.d, q)}</p>
-                  ${t.a ? html`<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${
-                    t.p ? html`<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''
-                  }${
-                    typeof EXAMPLES !== 'undefined' && EXAMPLES[t.t]
-                      ? html`<details class="ex" data-ex="${i}">
-                        <summary>
-                          ${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}
-                        </summary>
-                        <div class="ex-body"></div>
-                      </details>`
-                      : ''
-                  }${
-                    relCount(i) >= 2
-                      ? html`<details class="ex rel" data-rel="${i}">
-                        <summary>Peta hubungan (${relCount(i)})</summary>
-                        <div class="ex-body"></div>
-                      </details>`
-                      : ''
-                  }${
-                    PG_MAP[t.t]
-                      ? html`<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">
-                        ▶ Coba di Playground
-                      </button>`
-                      : ''
-                  }
-                </article>`
-            )}
+                  <span class="know-ck" aria-hidden="true">✓</span>
+                </button>
+                <p>${hl(t.d, q)}</p>
+                ${t.a ? html`<p class="ana"><b>Analogi:</b> ${hl(t.a, q)}</p>` : ''}${
+                  t.p ? html`<p class="tip"><b>Tips prompt</b>${hl(t.p, q)}</p>` : ''
+                }${
+                  hasFoot
+                    ? html`<div class="card-foot">
+                      ${
+                        hasEx
+                          ? html`<details class="ex" data-ex="${i}">
+                            <summary>
+                              ${EXAMPLES[t.t].run ? 'Contoh kode + demo' : 'Contoh kode'}
+                            </summary>
+                            <div class="ex-body"></div>
+                          </details>`
+                          : ''
+                      }${
+                        rc >= 2
+                          ? html`<details class="ex rel" data-rel="${i}">
+                            <summary>Peta hubungan (${rc})</summary>
+                            <div class="ex-body"></div>
+                          </details>`
+                          : ''
+                      }${
+                        hasPg
+                          ? html`<button type="button" class="pg-link" data-pg="${PG_MAP[t.t]}">
+                            ▶ Coba di Playground
+                          </button>`
+                          : ''
+                      }
+                    </div>`
+                    : ''
+                }
+              </article>`;
+            })}
           </div>
         </section>`
       );
     });
     $('#list').innerHTML = html`${sections}`;
     $('#empty').hidden = shown > 0;
+    const titleEl = $('#kamus-title');
+    if (titleEl) {
+      const cObj = CATS.find(c => c.k === cat);
+      titleEl.textContent = q ? `Hasil untuk “${query.trim()}”` : cObj ? cObj.n : 'Semua istilah';
+    }
     $('#result-count').textContent = `${shown} istilah ditampilkan`;
     syncCount();
   }
@@ -137,6 +156,8 @@
     }
     $('#tot').textContent = TERMS.length;
     $('#mt').style.width = (known.size / TERMS.length) * 100 + '%';
+    const pct = $('#kn-pct');
+    if (pct) pct.textContent = Math.round((known.size / TERMS.length) * 100) + '%';
   }
 
   // #13 Animated undo toast (interruptible)
@@ -305,7 +326,10 @@
         }, 1600);
       });
       bar.append(lang, copy);
-      body.append(bar, pre);
+      const wrap = document.createElement('div');
+      wrap.className = 'ex-code-wrap';
+      wrap.append(bar, pre);
+      body.append(wrap);
       if (ex.run) {
         const fr = document.createElement('iframe');
         fr.className = 'ex-demo';

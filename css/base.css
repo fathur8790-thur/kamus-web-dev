@@ -96,6 +96,8 @@ main:focus {
 }
 
 /* #01 Button press: umpan balik taktil ringan untuk tombol interaktif */
+.btn-primary,
+.btn-secondary,
 .page-tab,
 .reset-btn,
 .cat-quiz,
@@ -115,8 +117,11 @@ main:focus {
     background-color 0.16s var(--ease),
     border-color 0.16s var(--ease),
     color 0.16s var(--ease),
-    box-shadow 0.16s var(--ease);
+    box-shadow 0.16s var(--ease),
+    filter 0.16s var(--ease);
 }
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
 .page-tab:active:not(:disabled),
 .reset-btn:active:not(:disabled),
 .cat-quiz:active:not(:disabled),
@@ -134,6 +139,38 @@ main:focus {
 .store-primary:active:not(:disabled) {
   transform: scale(0.96);
 }
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--r-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+.btn-secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
 
 /* #02 Sliding tab indicator */
 .has-tab-ind {
@@ -146,10 +183,10 @@ main:focus {
   top: 0;
   z-index: 0;
   pointer-events: none;
-  border-radius: 8px;
+  border-radius: var(--r-md);
   background: var(--surface);
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
-  box-shadow: 0 1px 3px rgba(27, 43, 72, 0.1);
+  box-shadow: var(--shadow-sm);
   opacity: 0;
   transition:
     transform 0.26s var(--ease),
@@ -168,7 +205,7 @@ main:focus {
   gap: 0.2rem;
   padding: 0.22rem;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--r-lg);
   background: var(--surface2);
   max-width: 100%;
 }
@@ -218,10 +255,10 @@ main:focus {
   min-height: 44px;
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--r-md);
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -269,9 +306,9 @@ main:focus {
   min-width: 100%;
   padding: 0.3rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   background: var(--surface);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--shadow-md);
   display: grid;
   gap: 0.15rem;
 }
@@ -339,12 +376,12 @@ main:focus {
   gap: 0.75rem;
   max-width: min(26rem, calc(100vw - 2rem));
   padding: 0.55rem 0.65rem 0.55rem 0.95rem;
-  border-radius: 12px;
+  border-radius: var(--r-lg);
   background: var(--ink);
   color: var(--bg);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   line-height: 1.4;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-md);
   transform: translateY(14px);
   opacity: 0;
   pointer-events: none;
