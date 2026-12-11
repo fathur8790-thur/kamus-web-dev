@@ -287,25 +287,77 @@ footer {
   font-size: 0.8rem;
   line-height: 1.7;
 }
-/* Contoh kode di kartu */
-.ex {
+/* Aksi kartu & dialog modal (Contoh kode + demo & Peta hubungan) */
+.card-act {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 34px;
+  padding: 0.44rem 0.72rem;
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   background: var(--surface);
-}
-.ex summary {
-  cursor: pointer;
-  padding: 0.46rem 0.72rem;
+  color: var(--accent);
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--accent);
-  list-style-position: inside;
+  text-align: left;
+  cursor: pointer;
 }
-.ex[open] summary {
+.card-act:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 40%, var(--surface));
+}
+.card-act-ic {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  transition: transform 0.16s var(--ease);
+}
+.card-act:hover .card-act-ic {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+.term-dlg {
+  width: min(680px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+.term-dlg::backdrop {
+  background: rgb(20 18 15 / 55%);
+}
+.term-dlg-in {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+.term-dlg-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.9rem;
   border-bottom: 1px solid var(--line);
 }
-.ex-body {
-  padding: 0.65rem 0.72rem 0.72rem;
+.term-dlg-sub {
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 600 var(--text-xs) var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.term-dlg-top h2 {
+  margin: 0;
+  font: 500 clamp(1.15rem, 2.2vw, 1.45rem) / 1.2 var(--mono);
+  color: var(--c, var(--accent));
+}
+.term-dlg .rel-map {
+  height: 310px;
 }
 .ex-code-wrap {
   border: 1px solid var(--code-line);

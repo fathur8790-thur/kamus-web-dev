@@ -79,8 +79,8 @@ Jangan mencampur nilai radius berjarak 1px (`9px`, `10px`, `11px`, `13px`) pada 
    - Semua tombol interaktif mendukung umpan balik tekan `:active` (`scale(0.96)`, 120ms `--ease`).
 2. **Search Bar Top Bar:** Menampilkan `<kbd>/</kbd>` (`12px`) di sisi kanan pada desktop; menghilang saat fokus atau di mobile.
 3. **Kartu Istilah Kamus:**
-   - Grid `repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr))` dengan padding lega (`1rem 1.05rem`).
-   - Aksi bawah (`.card-foot`: contoh kode, peta hubungan, tombol Playground) selalu rata bawah (`margin-top: auto`).
+   - Grid `repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr))` dengan padding lega (`1rem 1.05rem`), tinggi simetris per baris, dan tombol aksi rata bawah (`.card-foot` dengan `margin-top: auto`).
+   - Aksi berat (**Contoh kode + demo** dan **Peta hubungan**) dibuka di dalam modal `<dialog class="term-dlg">` melayang (lebar hingga `680px`, backdrop gelap, `Escape` & klik luar untuk menutup, klik node peta hubungan otomatis menutup modal dan melompat ke istilah tujuan) agar grid kartu selalu tenang, rapat, dan contoh kode lebih lapang dibaca.
    - Lingkaran `.know` wajib terbaca jelas di mode gelap maupun terang.
 4. **Blok Kode (`.ex-code` & `#pg-code`):**
    - Wadah gelap hangat (`--code-bg`) dengan header bar menyatu (`--code-head`) berisi label bahasa + tombol salin berikon morph.
