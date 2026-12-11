@@ -32,9 +32,10 @@
 .pg-panel {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 13px;
+  border-radius: var(--r-lg);
   overflow: hidden;
   min-width: 0;
+  box-shadow: var(--shadow-sm);
 }
 .pg-panel-head {
   padding: 0.8rem 0.9rem;
@@ -162,10 +163,10 @@
 .pg-related button {
   border: 1px solid var(--line);
   background: var(--surface2);
-  border-radius: 20px;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.7rem;
-  color: var(--muted);
+  border-radius: var(--r-pill);
+  padding: 0.28rem 0.6rem;
+  font-size: 0.76rem;
+  color: var(--body-ink);
   cursor: pointer;
 }
 .pg-code {
@@ -181,7 +182,7 @@
   border: 0;
   background: transparent;
   padding: 0.6rem 0.55rem;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--muted);
   cursor: pointer;
   border-bottom: 2px solid transparent;
@@ -192,13 +193,11 @@
 }
 .pg-code pre {
   margin: 0;
-  padding: 0.9rem;
+  padding: 0.95rem;
   overflow: auto;
-  background: #101827;
-  color: #dbe7ff;
-  font:
-    11px/1.65 'JetBrains Mono',
-    monospace;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font: 400 0.78rem/1.6 var(--mono);
   min-height: 120px;
   max-height: 260px;
   white-space: pre;

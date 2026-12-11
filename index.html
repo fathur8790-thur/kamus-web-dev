@@ -97,7 +97,8 @@
                 placeholder="Cari istilah: responsive, PWA, navbar, API…"
                 aria-label="Cari istilah"
                 autocomplete="off"
-            /></label>
+              /><kbd class="search-kbd" aria-hidden="true">/</kbd></label
+            >
             <span class="net-pill" id="net-pill" hidden>Offline</span>
 
             <button class="icon-btn" id="theme" aria-label="Ganti tema" title="Ganti tema">
@@ -160,18 +161,23 @@
                   tips penerapan. Cari istilah, pilih kategori, lalu tandai materi yang sudah kamu
                   kuasai.
                 </p>
-                <p style="margin-top: 0.9rem">
-                  <button type="button" class="page-tab" data-open-playground>
+                <div class="hero-actions">
+                  <button type="button" class="btn-primary" data-open-playground>
                     Coba Website Playground →
                   </button>
-                </p>
+                  <a class="btn-secondary" href="#/kamus">Jelajahi semua istilah</a>
+                </div>
               </div>
               <div class="score">
-                <small>Sudah dipahami</small>
+                <div class="score-head">
+                  <small>Sudah dipahami</small>
+                  <span class="score-pct" id="kn-pct">0%</span>
+                </div>
                 <div>
                   <b id="kn">0</b> <small>/ <span id="tot">0</span> istilah</small>
                 </div>
                 <div class="meter"><i id="mt"></i></div>
+                <a class="score-link" href="#/belajar/jalur">Lanjut jalur belajar →</a>
               </div>
             </section>
 
@@ -652,12 +658,12 @@
 
           <div class="view" data-view="kamus" data-title="Kamus istilah" hidden>
             <div class="section-tools">
-              <div>
-                <h1 id="result-count">Semua istilah</h1>
-                <span class="key-hint">Tekan / untuk mencari</span>
+              <div class="section-head">
+                <h1 id="kamus-title">Semua istilah</h1>
+                <span class="result-meta" id="result-count">Semua istilah</span>
               </div>
+              <div class="filters" id="filters" role="group" aria-label="Filter"></div>
             </div>
-            <div class="filters" id="filters" role="group" aria-label="Filter"></div>
             <div id="list" aria-live="polite"></div>
             <div class="empty" id="empty" hidden>
               Tidak ada istilah yang cocok. Coba kata lain, misalnya “mobile” atau “login”.

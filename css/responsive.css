@@ -56,8 +56,11 @@
     gap: 0.5rem;
   }
   .search input {
-    font-size: 0.82rem;
-    padding-inline: 2rem 0.55rem;
+    font-size: var(--text-sm);
+    padding-inline: 2rem 0.65rem;
+  }
+  .search-kbd {
+    display: none;
   }
   .icon-btn {
     width: 2.3rem;
@@ -72,6 +75,8 @@
   .section-tools {
     align-items: flex-start;
     flex-direction: column;
+    gap: 0.45rem;
+    margin: 1rem 0 0.7rem;
   }
   .progress-tools {
     justify-content: flex-start;
@@ -79,18 +84,18 @@
   .progress-status {
     text-align: left;
   }
-  .key-hint {
-    display: block;
-    margin: 0.15rem 0 0;
-  }
   .grid {
     grid-template-columns: 1fr;
   }
   .cat-h {
-    gap: 0.45rem;
+    gap: 0.35rem 0.55rem;
+    padding-bottom: 0.45rem;
   }
   .cat-h span {
-    width: 100%;
+    flex: 1 1 100%;
+  }
+  .cat-h small {
+    margin-left: 0;
   }
 }
 @media (max-width: 980px) {
